@@ -4,7 +4,12 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 
 ## Available skills
 
-- [`human-prose`](skills/human-prose/SKILL.md) edits or audits AI-drafted writing so it reads like natural human prose instead of showing common AI tells.
+- [`answer-first`](skills/answer-first/SKILL.md) structures reports, briefs, decks, proposals, emails, and spreadsheets so busy readers get the recommendation, logic, and ask up front.
+- [`human-prose`](skills/human-prose/SKILL.md) edits or audits AI-drafted writing to remove statistical AI tells so the final text reads like natural human prose.
+
+## Using them together
+
+Structure the argument first with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Then run `human-prose` as the final pass to polish wording and rhythm.
 
 ## How to use
 
