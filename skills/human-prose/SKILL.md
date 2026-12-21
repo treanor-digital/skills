@@ -77,11 +77,13 @@ Strip tracking parameters such as `utm_source=` from any cited URL.
 
 Before: "The redesigned checkout flow streamlines purchases without sacrificing accuracy, ensuring a seamless experience for every customer."
 
-After: "The redesigned checkout cut mobile drop-off by 18% and removed two redundant form fields."
+After: "The redesigned checkout makes buying simpler and keeps purchases accurate."
+
+The source sentence gives no numbers, so the rewrite does not add any.
 
 Before: "It is not just a website update, it is a pivotal shift in how local buyers discover services."
 
-After: "Local buyers now find the shop in Google Maps and AI search answers before they ever visit the homepage."
+After: "The website update changes how local buyers find services."
 
 Before: "Scheduling is important for any service business. Missed appointments cost shops time and money. Ultimately, scheduling plays a key role in success."
 
