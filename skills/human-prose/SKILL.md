@@ -59,13 +59,19 @@ Remove leftover chatbot framing before delivery: meta openers ("Here is a breakd
 
 ## What makes prose feel human
 
-Removing tells is only half the job. These three checks keep the result natural rather than merely scrubbed.
+Removing tells is only half the job. These checks keep the result natural rather than merely scrubbed.
 
 The portability test: if a sentence could be pasted unchanged onto any other company's page, cut it or ground it in a real detail.
 
 Never invent specifics. Do not fabricate a number, name, date, quote, or anecdote to sound human. If the source lacks detail, shorten the sentence plainly.
 
 Use the minimum effective edit. Fix the tells without flattening strong human sentences into sterile, voiceless prose.
+
+Start from real input, not a blank prompt. Polishing a generic AI-generated paragraph still reads like an AI wrote it. Whenever possible, start from the author's own rough notes, a real customer moment, a specific observation, or a clear opinion. If a draft is generic and lacks real material, ask the writer for two or three concrete details instead of smoothing over the gap.
+
+Drop the impersonal textbook-explainer voice. Watch for detached third-person framing ("Businesses that...", "Modern teams need...", "In today's market...") that sounds like an encyclopedia entry instead of one person talking to another. Write directly to the reader when the format allows it.
+
+This skill is an editorial pass for human readers, not a tool for getting past AI detectors.
 
 ## Sourcing and links
 
