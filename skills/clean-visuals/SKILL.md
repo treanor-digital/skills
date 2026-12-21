@@ -15,6 +15,16 @@ design is the default mode. Build the deck, report, table, or chart from scratch
 
 audit mode inspects an existing screenshot, slide deck, or HTML/PDF report without rebuilding it. Flag each visual defect by naming the slide or page, the element, the broken rule, and the concrete fix, for example `"Slide 4 KPI row: '$420K' has no timeframe or benchmark; add the period and comparison delta"`.
 
+## Brand guidelines and base templates (optional)
+
+Before building from scratch, check whether the user supplied or pointed to a `brand-guidelines.md` file (in the project root, beside this skill, or passed in the prompt) or an existing base template (`.pptx`, `.docx`, `.html`/`.css`, `.pdf`, or reference screenshots).
+
+Brand guidelines. If a `brand-guidelines.md` file is present, apply its brand colors, fonts, logo placement, and chart palette first. If no brand file is provided, use clean neutral defaults and the Okabe-Ito chart palette in [references/charts-and-layouts.md](./references/charts-and-layouts.md). Users can copy and fill out [references/brand-guidelines-template.md](./references/brand-guidelines-template.md) to set up their own brand file and template paths.
+
+Base templates. When an editable template (`.pptx`, `.docx`, or `.html`/`.css`) is provided, work inside its existing slide masters, paragraph styles, margins, headers, footers, and content placeholders rather than drawing ad-hoc boxes from scratch. When a visual reference file (`.pdf` or screenshots) is provided, match its grid, type hierarchy, header and footer placement, and color tokens while still applying all chart, contrast, and de-cluttering rules below.
+
+Precedence. The user's base template and `brand-guidelines.md` set the brand look, while `clean-visuals` guardrails still enforce legibility, 60-30-10 color restraint, WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and chart elements), honest chart scales, and zero clipping or overflow. If a brand accent color or template default fails contrast or cramps text, adjust the text or label shade and flag the template issue rather than silently shipping unreadable output.
+
 ## Step 1: Pick the format mode and lock the canvas
 
 The same evidence needs a different density depending on how it will be consumed. Choose one mode before placing anything, and see [references/charts-and-layouts.md](./references/charts-and-layouts.md) for exact 16:9 canvas dimensions, safe margins, minimum font sizes, and HTML-to-PDF print rules.
@@ -113,7 +123,7 @@ After: A high-contrast KPI block displaying "$420K" in dark tabular numerals, la
 
 ## Step 5: Pre-delivery visual QA check
 
-Run all seven gates on the rendered output (slides, screenshots, or exported PDF) before delivering:
+Run all eight gates on the rendered output (slides, screenshots, or exported PDF) before delivering (skip gate 8 if no brand file or base template was supplied):
 
 1. Format and canvas. Does the density match the chosen mode (live deck, reading deck, or report), and do live slides pass the three-second glance test?
 2. AI failure modes and overflow. Are forced three-card grids, boxitis, decorative icons, gradients, centered paragraphs, clipped labels, uneven card bottoms, and split PDF page breaks eliminated?
@@ -122,5 +132,6 @@ Run all seven gates on the rendered output (slides, screenshots, or exported PDF
 5. Chart integrity. Do all bar and area charts start at zero, are dual y-axes and spaghetti charts avoided, and are direct labels, greyed context series, and clean de-cluttering applied?
 6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables right-align tabular numbers, and does every exhibit carry units, timeframe, and a source line with zero invented data?
 7. Deck rhythm. Are there zero runs of three identical layouts or three text-only slides in a row?
+8. Brand and template consistency (if supplied). When a `brand-guidelines.md` file or base template was provided, are its masters, styles, fonts, colors, logos, and chart palette applied cleanly without breaking contrast, 60-30-10 restraint, or clipping guardrails?
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).
