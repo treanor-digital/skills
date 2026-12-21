@@ -1,61 +1,158 @@
 # Charts and layouts reference
 
-Companion reference for the [clean-visuals](../SKILL.md) skill. Use it to choose a chart, pick a layout for the number of items, set density for the format, and strip clutter before delivery.
+Companion reference for the [clean-visuals](../SKILL.md) skill. Use these concrete specifications when selecting charts, sizing slide canvases and reports, choosing colorblind-safe palettes, formatting HTML-to-PDF reports, and auditing rendered visuals.
 
 ## 1. Chart selection by data relationship
 
-Start from the question the chart has to answer, then pick the chart. This table adapts the Financial Times Visual Vocabulary to everyday business reporting.
+Start from the question the exhibit must answer, then pick the chart. This table adapts the Financial Times Visual Vocabulary and Stephen Few's business-graphics standards.
 
 | Data relationship | Best chart | When to use | What to avoid |
 | --- | --- | --- | --- |
-| Change over time | Line chart | Showing a trend across dates, months, or periods, with one to four series | Bar charts for long time series; smoothing that hides real movement |
-| Ranking | Sorted horizontal bar chart | Comparing categories by value, especially with long labels | Alphabetical order; vertical bars with rotated labels |
-| Magnitude | Bar or column chart, dot plot | Comparing the size of a few groups, or before and after values | 3D bars; bars that do not start at zero |
-| Part to whole | 100% stacked bar, or a single stacked bar | Showing how a total splits into shares | Pie or donut charts with four or more slices; several pies side by side |
-| Deviation or bridge | Diverging bar chart, waterfall chart | Showing variance from a target or baseline, or how a start value moves to an end value through steps | Line charts for category variance; unexplained totals in a waterfall |
-| Correlation | Scatterplot | Showing whether two measures move together across many observations | Implying causation in the title; trend lines without enough data |
-| Distribution | Histogram, box plot | Showing spread, skew, or outliers in one measure | A single average that hides the spread |
-| Flow | Sankey diagram, alluvial diagram | Showing how volume moves between stages or categories | Flow diagrams with too many small streams to follow |
+| Change over time | Line chart | Showing a trend across dates or periods for 1 to 4 series | Bar charts for long time series; heavy smoothing that hides spikes |
+| Multi-series trend (5+ series) | Small multiples (panel of aligned line charts) | Comparing 5 or more categories over time on a shared y-axis scale | Spaghetti line charts with 5 or more crossing lines |
+| Ranking | Sorted horizontal bar chart | Comparing categories by value, especially with long category names | Alphabetical sorting; vertical bars with rotated or diagonal labels |
+| Magnitude | Bar or column chart, dot plot | Comparing sizes across a few groups or before-and-after values | 3D bars; truncated baselines that do not start at zero |
+| Actual vs. target | Bullet graph (Stephen Few), diverging bar | Showing performance against a target plus qualitative ranges (poor, fair, good) | Speedometer gauges and radial dials that waste space and obscure precision |
+| Part to whole | 100% stacked bar, sorted bar chart | Showing how a total splits into shares across categories or periods | Pie or donut charts with 4 or more slices; multiple pies side by side |
+| Deviation or bridge | Waterfall chart, diverging bar chart | Showing variance from budget or how a start value moves to an end value | Line charts for unordered category variance; unlabeled subtotal bars |
+| Correlation | Scatterplot | Showing whether two numeric measures move together across observations | Implying causation in the title; trend lines fitted to tiny samples |
+| Distribution | Histogram, box plot, strip plot | Showing spread, skew, clusters, or outliers across a population | A single average that hides a bimodal spread or extreme outliers |
+| Flow | Sankey or alluvial diagram | Showing volume moving across stages, funnels, or categories | Diagrams with many tiny, unreadable streams |
 
-If a chart would show only one or two numbers, a large number with a short label often communicates better than a chart.
+If the exhibit only communicates one or two numbers, skip the chart and use a benchmarked KPI callout block instead.
 
-## 2. Slide and section layouts by item count
+## 2. Chart integrity and scale rules
 
-Count the real items before choosing a layout, and let the count decide.
+Honest scales protect credibility. Check these four rules on every chart:
+
+Zero baseline for length and area. Bar, column, stacked bar, and area charts encode magnitude visually through bar length or shaded area. Cutting the axis at a non-zero number exaggerates small differences (Edward Tufte's lie factor). Always start bar and area value axes at zero.
+
+Non-zero baseline for line charts. Line charts encode position rather than bar length, so a non-zero y-axis is acceptable when small movements matter (for example, interest rates or retention percentages). When using a non-zero baseline, keep the axis labels prominent and add a brief note or clear scale indicator so readers see the zoom immediately.
+
+No dual y-axes. Plotting two different units on left and right y-axes lets arbitrary scale stretching make unrelated lines look correlated or make crossings look meaningful. Replace dual-axis charts with two vertically stacked small multiples sharing the same x-axis, or index both series to 100 at the start date to compare percent change directly.
+
+Direct labeling and data-ink ratio. Place series names at the end of lines and numeric values on or beside bars so readers do not bounce between the plot and a legend. Strip chart borders, background fills, 3D extrusion, drop shadows, redundant tick marks, and heavy gridlines. Keep only faint horizontal or vertical gridlines when exact value lookup matters.
+
+## 3. Canvas, typography, and density specifications
+
+Use these numeric defaults so slides and reports stay legible across screens, projectors, and printed PDFs. When content overflows these limits, cut words or split the slide rather than shrinking type.
+
+| Specification | Live presentation deck | Reading deck (sent alone) | Full-page report (HTML/PDF) |
+| --- | --- | --- | --- |
+| Canvas / page size | 16:9 (`13.33 x 7.5 in` or `1920 x 1080 px`) | 16:9 (`13.33 x 7.5 in` or `1920 x 1080 px`) | Letter (`8.5 x 11 in`) or A4 (`210 x 297 mm`) |
+| Safe outer margins | `0.6 in` (`80 px`) minimum all sides | `0.5 in` (`64 px`) sides; top/bottom bands for tracker and source | `0.75 in` to `1.0 in` (`18 mm` to `25 mm`) on all sides |
+| Action title size | `28 to 36 pt` (locked top-left position) | `20 to 24 pt` (locked top-left position) | `20 to 26 pt` document title; `14 to 18 pt` section headings |
+| Body text size | `20 to 24 pt` minimum (short phrases only) | `12 to 14 pt` minimum | `10 to 12 pt` print; `15 to 18 px` screen |
+| Source / footnote size | `12 to 14 pt` | `9 to 10 pt` | `8.5 to 9.5 pt` |
+| Line length (Butterick) | Short scannable lines (under 60 chars) | `45 to 75 characters` per column | `45 to 90 characters` per line (never full-width 130-char lines) |
+| Line spacing (leading) | `120% to 135%` | `125% to 140%` | `120% to 145%` of body size |
+| Spacing scale | `8 pt` / `8 px` multiples (`8, 16, 24, 32, 48`) | `8 pt` / `8 px` multiples | `8 pt` / `8 px` multiples |
+| Numeric figures | Tabular lining numerals on KPIs and axes | `font-variant-numeric: tabular-nums` | `font-variant-numeric: tabular-nums` |
+
+Typographic guardrails from Matthew Butterick's Practical Typography: never underline body text (underlines signal hyperlinks), never set multi-line paragraphs in ALL CAPS (all caps belong only on short labels under one line, with 5% to 12% extra letterspacing), and use bold or italic sparingly, never both together.
+
+## 4. Color, contrast, and colorblind-safe palettes
+
+Follow 60-30-10 restraint: roughly 60% neutral background (white or light off-white), 30% neutral structure and dark text, and 10% or less accent color reserved for the proving data point or primary callout.
+
+WCAG 2.1 AA contrast minimums:
+- Normal body text (under 18 pt regular or 14 pt bold): at least `4.5:1` against its background.
+- Large text (18 pt+ regular or 14 pt+ bold): at least `3.0:1`.
+- Graphical objects and UI components (chart bars, lines, scatter points, active borders): at least `3.0:1` against adjacent background colors.
+- Watch out for muted grey text on light grey or tinted KPI cards, which is one of the most common contrast failures in AI-generated reports.
+
+Okabe-Ito colorblind-safe categorical palette (8 colors, distinguishable across protanopia, deuteranopia, and tritanopia):
+
+| Color name | Hex code | Recommended role |
+| --- | --- | --- |
+| Blue | `#0072B2` | Primary accent or first series |
+| Vermilion | `#D55E00` | High-emphasis contrast or negative alert (pair with label/arrow) |
+| Bluish green | `#009E73` | Positive comparison or third series (safe alternative to pure green) |
+| Orange | `#E69F00` | Warm secondary highlight |
+| Sky blue | `#56B4E9` | Supporting series or light highlight (avoid for small text on white) |
+| Reddish purple | `#CC79A7` | Additional categorical series |
+| Yellow | `#F0E442` | Use sparingly with dark border; never for text on white |
+| Black | `#000000` | Dark neutral baseline or reference line |
+
+Recommended subsets: for 2 series use Blue (`#0072B2`) and Vermilion (`#D55E00`), or neutral grey (`#94A3B8`) plus one accent. For 3 series add Bluish green (`#009E73`). Keep categorical charts to 5 or fewer distinct colors; group remaining minor categories into "Other" in neutral grey.
+
+## 5. Layouts by item count and Gestalt grouping
+
+Count the real items before choosing a layout, and let Gestalt proximity (tight spacing inside a group, generous spacing between groups) replace unnecessary boxes and borders.
 
 | Items | Layout | Notes |
 | --- | --- | --- |
-| 1 focal point | One large number, chart, quote, or image with the action title | Give the focal point most of the slide; keep supporting text to one or two lines |
-| 2 items | Side-by-side contrast, two equal columns | Use for before and after, option A and option B, or problem and fix; keep both columns in the same structure |
-| 3 items | Three columns or a numbered sequence | Use only when there are exactly three items; number them if order matters |
-| 4 items | 2x2 grid | Works for four quadrants, four stages, or four priorities; label each cell with a short heading |
-| 5 or more items | Clean table or structured list | Tables scan better than a row of small cards; sort by priority or value |
-| Before and after | Two panels, or a paired bar chart | Keep the same scale, labels, and order in both panels so the change is visible |
-| KPI summary | Row of KPI callout blocks | Each block holds one number, its unit, a short label, and the comparison period; highlight only the KPI that proves the headline |
+| 1 focal point | One large chart, benchmarked KPI, quote, or diagram under the action title | Give the focal point 60% to 75% of the slide; cap supporting text at 1 to 2 lines |
+| 2 items | Side-by-side two-column contrast | Use for before vs. after, option A vs. B, or problem vs. fix; mirror the structure in both columns |
+| 3 items | Three equal columns or a numbered horizontal sequence | Use only when there are genuinely 3 items; align top and bottom edges across all three |
+| 4 items | 2x2 grid | Works for four priorities, stages, or quadrants; give each cell a short bold heading and equal row height |
+| 5 or more items | Clean scannable table or structured list | Sort by value or priority; tables scan far faster than 5+ tiny cards |
+| KPI summary | Horizontal row of 3 to 4 KPI callout blocks | Every block must include: (1) value + unit, (2) plain label, (3) timeframe, (4) benchmark or delta. Highlight only the KPI that proves the headline |
 
-## 3. Reading deck vs. live deck vs. report density guide
+## 6. HTML-to-PDF print and export rules
 
-These targets are starting points for review, not hard limits. When a slide or page runs over, cut or split content rather than shrinking type.
+Most broken AI-generated PDF reports come from missing print CSS rather than bad content. Include these rules in any HTML template meant for PDF export:
 
-| | Live presentation deck | Reading deck | Full-page report |
-| --- | --- | --- | --- |
-| On-slide or page text | Short phrases; the action title plus labels | Enough for a reader with no presenter, usually a few short lines per evidence point | Full paragraphs, organized under action headings |
-| Text sizes | Large type readable from the back of a room, with titles the largest element | Moderate type, with titles clearly larger than body text | Body text sized for comfortable reading on screen or paper |
-| Margins | Generous margins on all sides | Consistent margins, with room for the section tracker and source line | Standard page margins, kept the same on every page |
-| Where detail lives | Speaker notes and an appendix | Evidence column, chart labels, and an appendix | Body sections and appendices |
-| Source line | Bottom left, small | Bottom left, small | Under each exhibit or at the foot of the page |
+```css
+@page {
+  size: letter;
+  margin: 0.75in;
+}
 
-## 4. Chart and table de-cluttering checklist
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-Run this list over every chart and table before delivery.
+  /* Keep charts, KPI rows, callouts, and individual table rows intact */
+  .exhibit,
+  .kpi-row,
+  .callout,
+  figure,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 
-- Labels sit directly on the bars, lines, or points, and separate legends are removed where direct labels fit.
-- Bar charts start at zero. If a broken axis is unavoidable, mark it clearly.
-- Bars in a ranking chart are sorted by value unless there is a natural order such as time or a fixed process sequence.
-- Each column or series uses consistent decimals and the same units, and units appear in the title, axis, or labels.
-- Numbers in tables are right-aligned, text is left-aligned, and only headers and totals are bold.
-- Tables use light horizontal row rules rather than full grid boxes, and row shading is light or absent.
-- Gridlines are light or removed, and chart borders, 3D effects, and shadows are gone.
-- Context series are grey, and only the proving bar, line, or point uses the accent color.
-- Every chart and table shows its units, timeframe, and a bottom-left source line in the form "Source: [name], [date or period]."
-- No number is invented, estimated without saying so, or carried over from a placeholder.
+  /* Never strand a heading alone at the bottom of a page */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Avoid single-line orphans and widows in paragraphs */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Repeat column headers when long tables span multiple pages */
+  thead {
+    display: table-header-group;
+  }
+
+  /* Force clean page breaks only for intentional cover or exec-summary splits */
+  .page-break-after {
+    break-after: page;
+  }
+}
+```
+
+Watch two common print traps:
+- Do not put one-time summary totals in `<tfoot>`, because print engines repeat `tfoot` at the bottom of every page of a multi-page table. Place final totals in the last `<tbody>` row with a bold top rule.
+- `break-inside: avoid` cannot save a single container taller than one printed page. Keep individual charts and cards well under one page height so they move cleanly instead of splitting mid-graphic.
+
+## 7. Pre-export visual audit checklist
+
+Run this check on the actual rendered slides, screenshots, or exported PDF before delivery:
+
+- No text is clipped, truncated, or overflowing its container, and no chart labels collide with bars, lines, or axis ticks.
+- Side-by-side cards or columns share consistent top and bottom alignment without stretched whitespace or cramped margins.
+- Every bar and area chart starts at zero, ranking charts are sorted by value, and no dual y-axes or 4+ slice pie charts remain.
+- Context series are neutral grey, only the proving series uses the accent color, and direct labels replace separate legends where space allows.
+- Every KPI block shows value, unit, label, timeframe, and benchmark (or marks a missing benchmark explicitly without inventing data).
+- All table numbers are right-aligned with `tabular-nums` and uniform decimal places; text is left-aligned; only headers and totals are bold; light horizontal rules replace heavy grid boxes.
+- All text passes 4.5:1 contrast (3:1 for large text and graphical marks), especially light grey labels on tinted backgrounds, and color is never the sole carrier of meaning.
+- Every exhibit displays explicit units, timeframe, and a bottom-left source line (`Source: [name], [date or period].`).
+- Multi-page PDFs have zero orphaned headings, zero split charts or KPI cards, and repeating `thead` headers on tables that cross page boundaries.
