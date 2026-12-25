@@ -1,0 +1,23 @@
+{
+  "name": "treanor-digital",
+  "description": "Open-source AI agent skills for research, writing, and visual delivery.",
+  "owner": {
+    "name": "Treanor Digital",
+    "url": "https://github.com/treanor-digital"
+  },
+  "plugins": [
+    {
+      "name": "treanor-digital-skills",
+      "source": "./",
+      "description": "Four-skill stack for client-ready deliverables: grounded-research, answer-first, human-prose, and clean-visuals.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "research",
+        "writing",
+        "slides",
+        "reports"
+      ]
+    }
+  ]
+}

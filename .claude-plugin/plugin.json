@@ -1,0 +1,20 @@
+{
+  "name": "treanor-digital-skills",
+  "displayName": "Treanor Digital Skills",
+  "version": "1.0.0",
+  "description": "Four-skill stack for client-ready deliverables: grounded research, answer-first structure, human prose, and clean visuals.",
+  "author": {
+    "name": "Treanor Digital",
+    "url": "https://github.com/treanor-digital"
+  },
+  "homepage": "https://github.com/treanor-digital/skills",
+  "repository": "https://github.com/treanor-digital/skills",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "writing",
+    "slides",
+    "reports",
+    "skills"
+  ]
+}
