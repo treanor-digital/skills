@@ -11,7 +11,7 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 
 ## Using them together
 
-The four skills form one pipeline for client-ready deliverables. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Then polish the wording and rhythm with `human-prose`. Finally, design the slides, report layout, and charts with `clean-visuals`.
+The four skills form one pipeline for client-ready deliverables. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Then polish the wording and rhythm with `human-prose`. Finally, design the slides, report layout, and charts with `clean-visuals`. When chaining the four skills, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping four separate times.
 
 ## How to use
 
