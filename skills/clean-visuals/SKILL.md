@@ -51,7 +51,7 @@ Make slides look designed, not typed:
 - Set a clear size jump between the title, the key number or phrase, and the body. If everything is close in size, nothing leads.
 - Keep the title to two lines and the opening slide's title to about 12 words. The detail goes under it.
 - Aim for about 60 words of body text beside a chart, and about 90 on a slide with no chart. Cut anything the title or chart already says.
-- Show quantities as a picture before reaching for a table or paragraph. A row of 40 slots with 6 marked as missed is faster than a sentence with percentages.
+- Show quantities as a picture before reaching for a table or paragraph. A bar split into its parts reads faster than a sentence full of percentages.
 - Keep tables to about five rows and short phrases. Move the reasoning out or split the slide.
 - Use the accent on what the reader should notice, such as the verdict, the key number, or the deciding bar, not only in the charts.
 - Fill the slide with intent. Enlarge the exhibit or the type before leaving the bottom third empty.
