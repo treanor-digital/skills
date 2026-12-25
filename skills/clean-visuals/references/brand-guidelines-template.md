@@ -20,7 +20,7 @@ Point to any existing template files you want the agent to build inside instead 
 
 ## Color palette
 
-Keep 60-30-10 restraint: roughly 60% neutral background, 30% dark text and neutral structure, and 10% or less brand accent reserved for the proving data point or primary callout. If a brand accent fails WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and graphics) on your background, specify a darker text-safe shade below.
+Keep the page mostly neutral, with dark text and one main accent for the answer or the data that proves it. Use the secondary accent only when it carries meaning. If a brand accent fails WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and graphics) on your background, specify a darker text-safe shade below.
 
 | Role | Hex code | Notes |
 | --- | --- | --- |
