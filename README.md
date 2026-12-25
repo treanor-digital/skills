@@ -4,13 +4,14 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 
 ## Available skills
 
+- [`grounded-research`](skills/grounded-research/SKILL.md) investigates a question, fact-checks a draft, and sources claims for reports, decks, and articles, then hands over a cited Evidence Brief of what is true and provable.
 - [`answer-first`](skills/answer-first/SKILL.md) structures reports, briefs, decks, proposals, emails, and spreadsheets so busy readers get the recommendation, logic, and ask up front.
 - [`human-prose`](skills/human-prose/SKILL.md) edits or audits AI-drafted writing to remove statistical AI tells so the final text reads like natural human prose.
 - [`clean-visuals`](skills/clean-visuals/SKILL.md) designs and audits slide decks, HTML, PDF, and Word reports, tables, and charts with strict visual hierarchy, restrained color, and clear chart rules. Delivery requires a render-and-inspect QA loop, a file validity and placeholder check, and a short gate-by-gate QA record. It also supports an optional `brand-guidelines.md` file (starter template at [`skills/clean-visuals/references/brand-guidelines-template.md`](skills/clean-visuals/references/brand-guidelines-template.md)) and optional base templates (`.pptx`, `.docx`, `.html`, or `.pdf` references) to lock in brand colors, fonts, logos, and layouts. Spreadsheet workbook mechanics stay with dedicated spreadsheet tooling.
 
 ## Using them together
 
-The three skills form one pipeline for client-ready deliverables. First, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Next, polish the wording and rhythm with `human-prose`. Finally, design the slides, report layout, and charts with `clean-visuals`.
+The four skills form one pipeline for client-ready deliverables. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Then polish the wording and rhythm with `human-prose`. Finally, design the slides, report layout, and charts with `clean-visuals`. When chaining the four skills, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping four separate times.
 
 ## How to use
 
@@ -22,6 +23,12 @@ curl -o .claude/skills/human-prose/SKILL.md https://raw.githubusercontent.com/tr
 ```
 
 For a skill with a reference folder, copy the whole folder:
+
+```bash
+mkdir -p .claude/skills/grounded-research/references
+curl -o .claude/skills/grounded-research/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/SKILL.md
+curl -o .claude/skills/grounded-research/references/source-tiers-and-templates.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/references/source-tiers-and-templates.md
+```
 
 ```bash
 mkdir -p .claude/skills/clean-visuals/references
