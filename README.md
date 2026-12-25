@@ -11,7 +11,7 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 
 ## Using them together
 
-The four skills form one pipeline for client-ready deliverables. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order. Then polish the wording and rhythm with `human-prose`. Finally, design the slides, report layout, and charts with `clean-visuals`. When chaining the four skills, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping four separate times.
+The four skills form one pipeline for client-ready deliverables: `grounded-research`, then `answer-first`, then `human-prose`, then `clean-visuals`. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. The Evidence Brief is an internal handoff artifact, not the client deliverable, unless the user asks for it. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order, and carry the brief's footnotes and unverified-state labels forward. Then polish the wording and rhythm with `human-prose` without dropping those footnotes, source labels, or unverified states. Finally, design the slides, report layout, and charts with `clean-visuals`, converting footnotes to the output format and keeping the shared `Source:` line. When chaining the four skills, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping four separate times. QA records go in the chat reply or a separate sidecar note, never inside the client-facing deliverable file.
 
 ## How to use
 
@@ -19,25 +19,31 @@ Copy a skill folder into your agent's skills directory:
 
 ```bash
 mkdir -p .claude/skills/human-prose
-curl -o .claude/skills/human-prose/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/human-prose/SKILL.md
+curl -fsSL -o .claude/skills/human-prose/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/human-prose/SKILL.md
 ```
 
 For a skill with a reference folder, copy the whole folder:
 
 ```bash
 mkdir -p .claude/skills/grounded-research/references
-curl -o .claude/skills/grounded-research/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/SKILL.md
-curl -o .claude/skills/grounded-research/references/source-tiers-and-templates.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/references/source-tiers-and-templates.md
+curl -fsSL -o .claude/skills/grounded-research/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/SKILL.md
+curl -fsSL -o .claude/skills/grounded-research/references/source-tiers-and-templates.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/grounded-research/references/source-tiers-and-templates.md
+```
+
+```bash
+mkdir -p .claude/skills/answer-first/references
+curl -fsSL -o .claude/skills/answer-first/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/answer-first/SKILL.md
+curl -fsSL -o .claude/skills/answer-first/references/formats-and-examples.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/answer-first/references/formats-and-examples.md
 ```
 
 ```bash
 mkdir -p .claude/skills/clean-visuals/references
-curl -o .claude/skills/clean-visuals/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/SKILL.md
-curl -o .claude/skills/clean-visuals/references/charts-and-layouts.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/charts-and-layouts.md
-curl -o .claude/skills/clean-visuals/references/brand-guidelines-template.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/brand-guidelines-template.md
-curl -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/qa-and-file-handoff.md
+curl -fsSL -o .claude/skills/clean-visuals/SKILL.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/SKILL.md
+curl -fsSL -o .claude/skills/clean-visuals/references/charts-and-layouts.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/charts-and-layouts.md
+curl -fsSL -o .claude/skills/clean-visuals/references/brand-guidelines-template.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/brand-guidelines-template.md
+curl -fsSL -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md https://raw.githubusercontent.com/treanor-digital/skills/main/skills/clean-visuals/references/qa-and-file-handoff.md
 ```
 
-Claude Code reads skills from `.claude/skills/`, and Cursor reads them from `.cursor/skills/`. To use a skill in a tool that has no skills folder, paste the contents of its `SKILL.md` into your project rules.
+Claude Code reads skills from `.claude/skills/`, Cursor reads them from `.cursor/skills/`, and Codex reads them from `.codex/skills/`. To use a skill in a tool that has no skills folder, paste the contents of its `SKILL.md` into your project rules.
 
 Maintained by [Treanor Digital](https://www.treanordigital.com). MIT licensed.

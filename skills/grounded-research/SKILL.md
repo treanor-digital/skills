@@ -5,7 +5,9 @@ description: Investigate a research question, fact-check a draft, run competitiv
 
 # Grounded research
 
-Use this skill when investigating a question, fact-checking a draft, running competitive analysis or market sizing, or sourcing claims for a report, deck, or article. It is Step 1 of the stack: establish what is true and provable, then hand the Evidence Brief to [answer-first](../answer-first/SKILL.md) for structure, [human-prose](../human-prose/SKILL.md) for wording, and [clean-visuals](../clean-visuals/SKILL.md) for visual delivery.
+Use this skill when investigating a question, fact-checking a draft, running competitive analysis or market sizing, or sourcing claims for a report, deck, or article. It is Step 1 of the four-skill stack (`grounded-research`, `answer-first`, `human-prose`, then `clean-visuals`): establish what is true and provable, then hand the Evidence Brief to [answer-first](../answer-first/SKILL.md) for structure, [human-prose](../human-prose/SKILL.md) for wording, and [clean-visuals](../clean-visuals/SKILL.md) for visual delivery. The Evidence Brief is an internal handoff artifact, not the client deliverable, unless the user asks for it.
+
+Quick pass: for a single-fact check, apply the core source-labeling and no-invention rules and skip the full Evidence Brief and seven-gate record. Never skip source labeling or an unverified state.
 
 The working rule is simple: every factual claim needs a named, checkable source, or one of four unverified states (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`). Research exists to confirm or kill a hypothesis, not to dump everything that turned up.
 
@@ -24,7 +26,7 @@ Ask once up front, and only when the prompt or workspace does not already answer
 - What decision this research is informing.
 - Whether the user has specific sources, papers, files, or internal data they want included or excluded.
 
-Never stop in the middle of the run. When chaining skills in the stack, bundle any missing intake questions into one short opening message. If the user is unavailable (for example, a scheduled run), proceed with sensible defaults and state them at the top.
+Never stop in the middle of the run. When chaining skills in the stack, bundle any missing intake questions into one short opening message. If the user is unavailable (for example, a scheduled run), proceed with these defaults and state them at the top: infer the decision from the request, allow all accessible sources, and exclude none.
 
 ## Step 1: Hypothesis-first, 80/20 scoping
 
@@ -44,8 +46,8 @@ Skip background that does not move a go/no-go criterion. An info dump is a faile
 
 - Neutral plus disconfirming queries. Write neutral queries, never leading phrasing like `"why X is better"`, and pair each with an explicit counter-query (`"X limitations"`, `"X criticism"`, `"X failed"`).
 - Target primary hosts first. Aim directly at official docs, pricing pages, filings (`site:.gov`, `site:sec.gov`), or original PDFs (`filetype:pdf`) before settling for secondary summaries.
-- Anchor volatile queries to the current year. Include the current year when searching pricing, policies, stats, or specs so older pages do not crowd out live facts.
-- Clear stop rule. Stop searching once each go/no-go criterion is settled by a Tier 1 or Tier 2 source, or after 2 to 3 targeted angles return no primary proof. Then mark it `not found after searching` or `access-limited` instead of looping.
+- Anchor volatile queries to the current year. Include the current year when searching live pricing, policies, or specs so older pages do not crowd out live facts. Also run one query without a year (or `site:sec.gov`) to find the latest audited or official figure. A newer `self-reported` figure never silently overrides an older audited figure.
+- Clear stop rule. Stop searching once each go/no-go criterion is settled by a Tier 1 source, or by a Tier 2 source whose cited primary was opened and matched, or after 2 to 3 targeted angles return no primary proof. Then mark it `not found after searching` or `access-limited` instead of looping.
 
 ## Step 2: Source hierarchy and live verification
 
@@ -101,9 +103,11 @@ If the counter-evidence is strong enough to flip a go/no-go criterion, change th
 
 ## Step 5: Evidence Brief and citation handoff
 
+The Evidence Brief is a handoff artifact for the next skill, not the client deliverable, unless the user asks for it.
+
 Lead each finding with a plain "so what?" takeaway, ready for `answer-first`. The takeaway states the implication, not the search path.
 
-Separate raw citations from the narrative. In the body, use numbered superscript footnotes (`[^1]` or numbered superscripts). Put a clean References block in the appendix so `clean-visuals` can pull exact source lines (`Source: [name], [date or period].`) directly.
+Separate raw citations from the narrative. Number footnotes in order of first appearance. In Markdown and HTML, use `[^1]`. In PowerPoint `.pptx`, Word `.docx`, and PDF, render footnotes as real superscript numbers or endnotes, never as literal `[^1]` syntax. For spreadsheets, map each reference to the Sources tab (dataset, origin, tier, date pulled, locator, gaps). Put a clean References block in the appendix so `clean-visuals` can pull exact source lines (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`) directly.
 
 Use the Evidence Brief template in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md): Hypothesis and Go/No-Go Criteria, Verified Findings Table, Disconfirming Evidence and Limitations, Unverified Gaps, and Numbered References Block.
 
@@ -126,10 +130,10 @@ Before delivering a research brief or an audit, verify all seven gates:
 3. Trace, passage, and freshness check. Were quoted statistics traced to the primary study, were live pages opened, can each citation point to the supporting passage, were volatile facts dated, were retracted or superseded documents caught, and were dead links dropped? Are newer self-reported figures shown beside older audited ones rather than silently replacing them?
 4. Claim integrity check. Does every factual claim have a named source or one of the four unverified states? Is every number bound to its population, wording, period, and unit? Are estimates, inferences, proxies, and `self-reported` figures labeled?
 5. Adversarial check. Was each load-bearing claim tested against a written disproof, was at least one counter-evidence search run, and are conflicting numbers, sponsor bias, and material limitations stated bluntly?
-6. Handoff check. Does each finding lead with a "so what?" takeaway, do body claims use numbered footnotes, and is there a clean References block with source lines `clean-visuals` can reuse?
+6. Handoff check. Does each finding lead with a "so what?" takeaway, do body claims use numbered footnotes in the format required by the output, and is there a clean References block with source lines `clean-visuals` can reuse (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`)?
 7. Audit severity check (audit mode). Are unsupported, outdated, or misquoted claims ranked `Critical`, `High`, `Medium`, or `Low`, each with the quoted line, the defect, which piece of a half-right claim is off, and the fix?
 
-Leave a short Research QA record with the deliverable:
+Leave a short Research QA record in the chat reply or a separate sidecar note. Never put the QA record inside the client-facing deliverable file:
 
 ```
 Research QA record

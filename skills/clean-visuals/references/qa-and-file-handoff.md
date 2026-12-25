@@ -37,7 +37,7 @@ Word libraries often default to A4. Unless the user or template asks for A4, set
 
 A brand font that is not installed in the render environment will be substituted. Substitution changes character widths, so a slide that looks fine in the editor can overflow in LibreOffice, and a LibreOffice preview can overflow even when the client's PowerPoint would not.
 
-- List installed families with `fc-list : family`.
+- List installed families with `fc-list : family`. On macOS, `fc-list` is often missing; use `system_profiler SPFontsDataType` or confirm the font file is installed.
 - If the brand font (for example Inter) is missing, install it when the environment allows, or switch to a fallback that is installed and note the change.
 - When substitution is likely, leave extra slack in text boxes (about 10% unused width) and re-check overflow on the rendered images.
 - Record the fonts actually used in the QA record.
@@ -51,28 +51,44 @@ Inspect exported page or slide images. The editor canvas and the on-screen brows
 Convert to PDF with headless LibreOffice, then rasterize every page:
 
 ```bash
+mkdir -p ./qa-render
 soffice --headless --convert-to pdf --outdir ./qa-render deck.pptx
 pdftoppm -jpeg -r 150 ./qa-render/deck.pdf ./qa-render/slide
 ```
 
 Use the same pair for a `.docx` report. Open every JPEG. Do not sample a few pages.
 
-If `soffice` is not on `PATH`, try `libreoffice --headless --convert-to pdf`. If neither is available, record that visual QA of the Office file could not be completed and do not claim the gates passed.
+If `soffice` is not on `PATH`, try `libreoffice --headless --convert-to pdf`. On macOS, LibreOffice is usually `/Applications/LibreOffice.app/Contents/MacOS/soffice`. If neither is available, record that visual QA of the Office file could not be completed and do not claim the gates passed.
 
 ### HTML reports
 
 Export with a headless browser, then rasterize the PDF:
 
 ```bash
-google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile --no-pdf-header-footer --print-to-pdf=report.pdf report.html
+mkdir -p ./qa-render
+timeout 60 google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile --no-pdf-header-footer --print-to-pdf=report.pdf report.html
 pdftoppm -jpeg -r 150 report.pdf ./qa-render/page
 ```
 
-`chromium` or `chromium-browser` can replace `google-chrome` when that is the installed binary. A fresh `--user-data-dir` keeps print-to-PDF from attaching to an already running browser. If bare headless Chrome CLI hangs in a Linux sandbox, drive the system browser through a headless browser automation library instead. Include the print CSS in [charts-and-layouts.md](./charts-and-layouts.md) before export. Inspect the PDF page images, not the live browser layout.
+`chromium` or `chromium-browser` can replace `google-chrome` when that is the installed binary. On macOS, Chrome is usually `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. A fresh `--user-data-dir` keeps print-to-PDF from attaching to an already running browser. `timeout 60` makes a hung CLI fail fast. If bare headless Chrome CLI hangs in a Linux sandbox, use Playwright (or Puppeteer) as the fallback:
+
+```javascript
+const { chromium } = require('playwright');
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto('file:///absolute/path/to/report.html', { waitUntil: 'networkidle' });
+  await page.pdf({ path: 'report.pdf', format: 'Letter', printBackground: true });
+  await browser.close();
+})();
+```
+
+Include the print CSS in [charts-and-layouts.md](./charts-and-layouts.md) before export. Inspect the PDF page images, not the live browser layout.
 
 ### Existing PDFs
 
 ```bash
+mkdir -p ./qa-render
 pdftoppm -jpeg -r 150 report.pdf ./qa-render/page
 ```
 
@@ -89,27 +105,27 @@ A file can convert in LibreOffice and still fail in PowerPoint or Word. Prefer t
 Fallback when no format skill is installed:
 
 1. Confirm the file is a zip archive (`unzip -t file.pptx` or `unzip -t file.docx`).
-2. For `.pptx`, confirm `[Content_Types].xml`, `_rels/.rels`, and `ppt/presentation.xml` exist, and that each `ppt/slides/slideN.xml` parses as XML.
+2. For `.pptx`, confirm `[Content_Types].xml`, `_rels/.rels`, and `ppt/presentation.xml` exist, and that each `ppt/slides/slideN.xml` parses as XML (`python3 -c` with `zipfile` and `xml.etree.ElementTree`, or `xmllint` if installed).
 3. For `.docx`, confirm `[Content_Types].xml`, `_rels/.rels`, and `word/document.xml` exist and parse as XML.
 4. Convert with LibreOffice and confirm the conversion finishes without an error.
 
-Record fallback validity as weaker than a format-skill validator. A clean LibreOffice render is not proof the Office file is valid.
+If a strict validator is installed, run it: the Open XML SDK `OpenXmlValidator`, or `officeotron` when present. If no strict validator is available, record `File validity: skipped` for strict OOXML validation and give the reason. Do not mark File validity as `pass` from the zip and XML fallback alone. Record fallback validity as weaker than a format-skill validator. A clean LibreOffice render is not proof the Office file is valid.
 
-JS slide generators can emit invalid bullet-size percentage attributes when using native bullet flags. Run strict OOXML validation, repair, and re-validate, alongside bounding-box overlap checks.
+JS slide generators can emit invalid bullet-size percentage attributes when using native bullet flags. When a strict validator is available, run it, repair, and re-validate, alongside bounding-box overlap checks.
 
 Programmatic `.docx` builders often trip strict OOXML validators on `w:tcPr` child order (`tcBorders`, `shd`, `tcMar`), border and margin side order (`top`, `left`, `bottom`, `right`), and `w:val="clear"` on shading, even when the file opens in LibreOffice. See the Word report rules below.
 
 ### Placeholders
 
-Extract visible text (`pandoc` if available, otherwise unzip the slide or document XML and strip tags) and search for leftover template language:
+Extract visible text (`pandoc` if available, otherwise unzip the slide or document XML and strip tags) and search for leftover template language. The scan is case-insensitive. Scan slide bodies, slide notes, slide masters, headers, and footers.
 
 - `Click to add title`, `Click to add subtitle`, `Click to add text`
-- `lorem`, `ipsum`
+- whole-word `lorem` and `ipsum` (do not flag longer words that merely contain those letters)
 - `TODO`, `[insert`
-- Unreplaced tokens such as `{{title}}`, `{{company}}`, `[Company]`, `[Date]`
-- Dummy strings such as `xxx`
+- Unreplaced tokens such as `{{title}}`, `{{company}}`, and template leftovers `[Company]` or `[Date]` when a real value was expected
+- Dummy strings such as whole-word `xxx`
 
-Any hit is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render.
+Do not flag benign bracketed labels that are real content. Any true leftover placeholder is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render.
 
 ## 5. Word report rules
 
@@ -126,7 +142,7 @@ Apply these when the deliverable is a `.docx` report. The same KPI, table, chart
 
 ## 6. QA record and audit output
 
-Design mode leaves the gate-by-gate record shown in `SKILL.md` Step 5. Fill every line. Use `skipped` only for gate 8 when no brand file or template was supplied, or for a check the environment could not run, and say why.
+Design mode leaves the gate-by-gate record shown in `SKILL.md` Step 5. Fill every line. Put the QA record in the chat reply or a separate sidecar note, never inside the client-facing deliverable file. Use `skipped` only for gate 8 when no brand file or template was supplied, or for a check the environment could not run, and say why.
 
 Audit mode uses the severity-ranked shape in `SKILL.md` Modes. Render first, inspect every page, then list findings from Critical to Low. Do not rebuild the file in audit mode unless the user asks for a fix pass.
 

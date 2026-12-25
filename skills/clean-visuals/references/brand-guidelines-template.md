@@ -1,19 +1,20 @@
 # Brand guidelines
 
-Copy this template to `brand-guidelines.md` in your project root, beside the `clean-visuals` skill, or paste it into your prompt. Fill in only what matters and delete or leave blank any optional lines. When a section is left blank, `clean-visuals` falls back to clean neutral defaults and the colorblind-safe Okabe-Ito chart palette.
+Copy this template to `brand-guidelines.md` in your project root, beside the `clean-visuals` skill, or paste it into your prompt. Fill in only what matters and delete or leave blank any optional lines. When a section is left blank, `clean-visuals` falls back to clean neutral defaults and the contrast-safe categorical chart palette.
 
 ## Brand identity
 
 - Brand name: `[Company or team name]`
 - Tagline or footer credit: `[Short footer line, e.g., Prepared by Acme Analytics]`
 - Preferred canvas mode: `[Light default / Dark cover and divider slides only / Dark theme]`
+- Dark theme note: `clean-visuals` defaults to a light canvas. If you require a dark theme, use light text on the dark background and recheck WCAG contrast (`4.5:1` normal text, `3:1` large text and graphics) on that dark canvas. Treat a full dark theme as optional and manual unless the brand file specifies the dark tokens.
 
 ## Base templates
 
 Point to any existing template files you want the agent to build inside instead of starting from scratch. Leave blank any formats you do not use.
 
-- Slide deck template (`.pptx`, Google Slides, or Keynote): `[e.g., ./templates/company-deck.pptx]`
-- Document or report template (`.docx` or Google Docs): `[e.g., ./templates/report-base.docx]`
+- Slide deck template (`.pptx`): `[e.g., ./templates/company-deck.pptx]`. Export Google Slides or Keynote files to `.pptx` or PDF before this skill builds or audits them.
+- Document or report template (`.docx`): `[e.g., ./templates/report-base.docx]`. Export Google Docs to `.docx` or PDF first.
 - HTML/PDF report shell (`.html` / `.css`): `[e.g., ./templates/report-shell.html]`
 - Visual reference file (`.pdf`, sample deck, or screenshots): `[e.g., ./templates/sample-qbr.pdf]`
 
@@ -30,9 +31,9 @@ Keep 60-30-10 restraint: roughly 60% neutral background, 30% dark text and neutr
 | Primary brand accent | `[#0072B2]` | Used strictly to highlight the proving bar, line, or takeaway |
 | Text-safe accent shade (optional) | `[#005A8D]` | Darker shade if primary accent fails 4.5:1 for small text |
 | Secondary accent (optional) | `[Leave blank if unused]` | Supporting emphasis only |
-| Semantic positive | `[#009E73]` | Pair with `+` or up arrow; never rely on color alone |
-| Semantic negative | `[#D55E00]` | Pair with `-` or down arrow; never rely on color alone |
-| Semantic warning (optional) | `[#E69F00]` | Pair with explicit text label |
+| Semantic positive | `[#007E5C]` | Pair with `+` or up arrow; never rely on color alone. Contrast `5.07:1` on white |
+| Semantic negative | `[#B55000]` | Pair with `-` or down arrow; never rely on color alone. Contrast `5.11:1` on white |
+| Semantic warning (optional) | `[#966700]` | Pair with explicit text label. Contrast `4.96:1` on white |
 
 ## Typography
 
@@ -46,15 +47,15 @@ Specify fonts that are installed on the machine that will render or open the fil
 
 ## Chart palette
 
-List 2 to 6 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` defaults to the colorblind-safe Okabe-Ito palette.
+List 2 to 6 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` defaults to the contrast-safe categorical palette. Every default series color must meet at least `3:1` for graphics and `4.5:1` for text on white and on `#F8FAFC`.
 
-- Context or baseline series (grey): `#94A3B8`
-- Series 1 (primary proving series): `[#0072B2]`
-- Series 2: `[#D55E00]`
-- Series 3: `[#009E73]`
-- Series 4 (optional): `[#E69F00]`
-- Series 5 (optional): `[#CC79A7]`
-- Series 6 (optional): `[#56B4E9]`
+- Context or baseline series (grey): `#64748B` (contrast `4.76:1` on white, `4.55:1` on `#F8FAFC`)
+- Series 1 (primary proving series): `[#0072B2]` (`5.19:1` on white)
+- Series 2: `[#B55000]` (`5.11:1` on white)
+- Series 3: `[#007E5C]` (`5.07:1` on white)
+- Series 4 (optional): `[#966700]` (`4.96:1` on white)
+- Series 5 (optional): `[#995B7D]` (`5.06:1` on white)
+- Series 6 (optional): `[#387597]` (`5.05:1` on white)
 
 ## Logo and mark rules
 

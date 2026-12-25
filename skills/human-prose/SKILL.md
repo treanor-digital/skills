@@ -7,6 +7,10 @@ description: Edit or audit AI-drafted reports, memos, emails, and web copy to re
 
 Use this skill as a final editing pass on any written deliverable before it is handed over. The goal is not to ban individual words. The goal is to catch the phrasing, rhythm, structure, and formatting habits that make AI-drafted text recognizable, so the finished piece reads like it was written by a thoughtful person.
 
+This skill is Step 3 of the four-skill stack, after [grounded-research](../grounded-research/SKILL.md) and [answer-first](../answer-first/SKILL.md), and before [clean-visuals](../clean-visuals/SKILL.md). Keep footnotes, source labels (`self-reported`, vendor claim), material limitations, `Benchmark: not provided`, and the four unverified-state tags (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`) exactly as written.
+
+Quick pass: for a short email, apply the core wording rules and skip the full self-check list. Never skip source labeling or the no-invention rule.
+
 The rules draw on the real-world patterns documented in Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), empirical 2026 stylometry research from Graphite and Mnemosyne Research Labs on how current models write, and the editing practices of working editors.
 
 ## Modes
@@ -55,7 +59,7 @@ Use sentence case for headings ("Market channel structure," not "Market Channel 
 
 Default to plain prose paragraphs over bullet lists with bold lead-in labels ("**Point A:** explanation"). Use lists only for genuinely parallel, scannable items, and save boldface for real emphasis. One exception is an executive summary where each bullet is a full-sentence takeaway backed by numbers.
 
-Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:"), polite sign-offs ("I hope this helps!"), and hedging disclaimers about source limits.
+Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:") and polite sign-offs ("I hope this helps!"). Cut throat-clearing filler. Source labels, caveats, limitations, `self-reported` tags, `Benchmark: not provided`, and the four unverified-state tags are content, not hedging. Keep them.
 
 ## What makes prose feel human
 
@@ -75,7 +79,7 @@ This skill is an editorial pass for human readers, not a tool for getting past A
 
 ## Sourcing and links
 
-Replace vague attribution ("experts say," "industry reports show," "observers note") with a named, checkable source, or say plainly that the claim could not be verified.
+Replace vague attribution ("experts say," "industry reports show," "observers note") with a named, checkable source, or keep the exact unverified state from `grounded-research` when one is present (`not found after searching`, `access-limited`, `conflicting sources`, or `not checked`).
 
 Strip tracking parameters such as `utm_source=` from any cited URL.
 
@@ -103,7 +107,7 @@ Before delivering any draft, scan it once from top to bottom:
 - Does the structure repeat dramatic one-line openers, fluff sandwiches, signposting, or stanceless endings, and does sentence length vary naturally?
 - Do any em dashes, bold-label bullet lists, Title Case headings, chatbot framing, or `utm_source=` parameters remain?
 - Could any sentence pass the portability test unchanged, and was any specific invented to make the text sound human?
-- Is every claim backed by a named source or an explicit note that it could not be verified?
+- Is every claim backed by a named source or the exact unverified state from `grounded-research` when one is present? Are footnotes, `self-reported` labels, and material limitations still in place?
 
 If a flagged word is the exact technical term or the clearest way to say something, keep it. Good judgment beats a mechanical find-and-replace.
 

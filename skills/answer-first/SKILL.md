@@ -5,7 +5,9 @@ description: Structure reports, executive briefs, memos, slide decks, proposals,
 
 # Answer first
 
-Use this skill when writing, outlining, or editing any report, deck, brief, memo, proposal, status update, spreadsheet, or business email. It owns structure: what comes first, how the argument is grouped, and what each heading says. For the final wording and rhythm pass, run [human-prose](../human-prose/SKILL.md) after the structure is set.
+Use this skill when writing, outlining, or editing any report, deck, brief, memo, proposal, status update, spreadsheet, or business email. It owns structure: what comes first, how the argument is grouped, and what each heading says. It is Step 2 of the four-skill stack: [grounded-research](../grounded-research/SKILL.md), then this skill, then [human-prose](../human-prose/SKILL.md), then [clean-visuals](../clean-visuals/SKILL.md). If a `grounded-research` Evidence Brief exists, build the outline from its findings and carry its footnotes and unverified-state labels forward. The Evidence Brief is an internal handoff artifact, not the client deliverable, unless the user asks for it.
+
+Quick pass: for a short email or one-page note, apply the core answer-first rules and skip the full seven-gate record. Never skip source labels, footnote markers, or the no-invention rule.
 
 ## Why answer-first writing works
 
@@ -17,7 +19,7 @@ The system rests on Barbara Minto's Pyramid Principle, which organizes a documen
 
 ### Ask about the audience first
 
-When asked for a report, brief, deck, proposal, or any communication with more than one likely reader, ask the user who the primary and secondary readers are before outlining, unless the request or context already makes it clear. One short question is enough, for example "Who's the main reader and what are they deciding? And who else will see it?"
+When asked for a report, brief, deck, proposal, or any communication with more than one likely reader, ask the user who the primary and secondary readers are before outlining, unless the request or context already makes it clear. One short question is enough, for example "Who's the main reader and what are they deciding? And who else will see it?" When chaining skills in the stack, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping separately.
 
 The primary reader is the person who acts on it or makes the decision. They set the structure, the depth, and the ask.
 
@@ -49,6 +51,8 @@ Never open a blank document or template and write chronologically from backgroun
 - Each dash (evidence) is the exact metric, finding, or source proving that dot.
 
 Check that reading only the apex and dots in sequence tells the entire story. If the outline does not hold together in 10 lines of plain text, fix the logic before writing paragraphs or building tables or visuals.
+
+When restructuring or reordering sections, keep each footnote marker attached to the claim it supports. Do not renumber in a way that detaches a claim from its reference. If a `grounded-research` unverified state is present (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`), keep that exact state.
 
 ## Step 2: Choose BLUF or SCQA for the opening
 
@@ -131,7 +135,7 @@ The one-takeaway-per-exhibit rule applies to reports as well as decks. Include a
 
 ### Concrete numbers over weasel words
 
-Replace vague qualifiers ("grew significantly," "strong traction," "much faster," "a lot of customers") with the real figure, date, or named evidence behind them. If you do not have the figure, say what is known and name the gap rather than inventing a number or hiding behind an adverb.
+Replace vague qualifiers ("grew significantly," "strong traction," "much faster," "a lot of customers") with the real figure, date, or named evidence behind them. If you do not have the figure, say what is known and keep the exact unverified state from `grounded-research` when one is present, rather than inventing a number or hiding behind an adverb.
 
 Before: "Support tickets dropped significantly after the new help center launched."
 
@@ -158,7 +162,7 @@ Before delivering any report, brief, memo, deck, proposal, or email, verify all 
 3. Synthesis vs. summary check. Are middle-tier arguments unified claims rather than laundry lists of facts?
 4. MECE and same-kind check. Are sibling points non-overlapping, comprehensive, of the same logical type, and ordered intentionally (priority, time, structural, or deductive)?
 5. Action-title check. Do the headings or slide titles read together as a coherent storyline?
-6. Recommendation specificity check. Does every recommendation name a concrete action, and where possible an owner and timeframe? Rewrite anything that reads like "consider," "explore," or "look into" (for example, "consider improving retention" becomes "start a loyalty program for repeat buyers"). For multi-stakeholder decisions, is it clear who decides?
-7. Credibility and wording check. Are vague qualifiers replaced with concrete numbers or named evidence where available? For proposals and briefs, is the assumption that would change the recommendation stated, and are the skeptic's hardest questions answered? Then run [human-prose](../human-prose/SKILL.md) for the final wording and rhythm pass, along with any voice or brand rules that apply to this work.
+6. Recommendation specificity check. Does every recommendation name a concrete action, and where possible an owner and timeframe? Rewrite anything that reads like "consider," "explore," or "look into" by replacing the vague verb with the specific action already supported by the evidence. If the evidence does not name that action, keep the source's scope and flag the missing decision (for example, "consider improving retention" becomes "improve retention; the specific action is not yet chosen and needs the owner's confirmation"). Never invent a program, tactic, or owner the source does not support. For multi-stakeholder decisions, is it clear who decides?
+7. Credibility and wording check. Are vague qualifiers replaced with concrete numbers or named evidence where available? Are footnote markers still attached to their claims, and are the four unverified states preserved when present? For proposals and briefs, is the assumption that would change the recommendation stated, and are the skeptic's hardest questions answered? Then run [human-prose](../human-prose/SKILL.md) for the final wording and rhythm pass, along with any voice or brand rules that apply to this work. If the deliverable is a deck, report, or chart, finish with [clean-visuals](../clean-visuals/SKILL.md).
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).
