@@ -1,17 +1,17 @@
 ---
 name: clean-visuals
-description: Design and audit executive slide decks, HTML and PDF reports, Word documents, tables, and data visualizations using research-backed rules for hierarchy, typography, color, chart integrity, and print layout.
+description: Design and audit executive slide decks, HTML and PDF reports, Word documents, Google Docs and Slides, tables, and data visualizations using research-backed rules for hierarchy, typography, color, chart integrity, accessibility, and print layout.
 ---
 
 # Clean visuals
 
-Use this skill when building or auditing a slide deck, an HTML or PDF report, a Word document with tables, or any data chart. It is the last pass in the four-skill stack: [grounded-research](../grounded-research/SKILL.md), [answer-first](../answer-first/SKILL.md), [human-prose](../human-prose/SKILL.md), then this skill. Carry Evidence Brief footnotes, source labels, and unverified gaps forward onto exhibits and source lines. If a linked skill is not installed, continue without it and say in the reply which pass was skipped. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
+Use this skill when building or auditing a slide deck, an HTML or PDF report, a Word or Google document with tables, or any data chart. It is the last pass in the four-skill stack: [grounded-research](../grounded-research/SKILL.md), [answer-first](../answer-first/SKILL.md), [human-prose](../human-prose/SKILL.md), then this skill. Carry Evidence Brief footnotes, source labels, and unverified gaps forward onto exhibits and source lines. If a linked skill is not installed, continue without it and say in the reply which pass was skipped. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
 
 Quick pass: for a single chart, apply the core contrast, scale, and source-line rules and skip the full eight-gate record when the user asked only for that chart. Never skip source labeling, contrast, or the no-invention rule.
 
 The working rule is simple: every visual element must carry meaning, and anything purely decorative gets cut. These standards draw on Edward Tufte's graphical integrity principles, Stephen Few's table and bullet-graph design, Cole Nussbaumer Knaflic's Storytelling with Data, Matthew Butterick's Practical Typography, Michael Alley's Assertion-Evidence framework, Nancy Duarte's three-second glance test, the Financial Times Visual Vocabulary, and The Economist's chart style guide.
 
-This skill is the design and visual-standards layer. It covers `.pptx`, `.docx`, `.pdf`, and HTML, plus chart and table exhibits intended for slides or reports. File-format mechanics for `.pptx`, `.docx`, and `.pdf` belong to the matching format skill when one is installed (see Building the file). Full `.xlsx` workbook mechanics (formulas, recalc, and tab structure) stay with dedicated spreadsheet tooling. `answer-first` owns spreadsheet structure. Apply `clean-visuals` chart, contrast, and source-line rules to charts or tables that will appear as exhibits.
+This skill is the design and visual-standards layer. It covers `.pptx`, `.docx`, `.pdf`, HTML, Google Docs, and Google Slides, plus chart and table exhibits intended for slides or reports. File-format mechanics for `.pptx`, `.docx`, and `.pdf` belong to the matching format skill when one is installed (see Building the file). Full `.xlsx` workbook mechanics (formulas, recalc, and tab structure) stay with dedicated spreadsheet tooling. `answer-first` owns spreadsheet structure. Apply `clean-visuals` chart, contrast, and source-line rules to charts or tables that will appear as exhibits.
 
 ## Modes
 
@@ -25,7 +25,7 @@ audit mode inspects an existing screenshot, slide deck, Word document, or HTML/P
 
 Severity ranks:
 - Critical: clipping, overflow, unreadable contrast, invented data, leftover placeholders, a file that fails validity, or a number, caveat, source, or ask that is in the approved draft but missing from the layout (when a draft is available to compare).
-- High: missing KPI elements, dishonest scales, split page breaks, overlapping elements, footer collisions, literal `[^1]` markers, or raw research tags.
+- High: missing alt text on a chart, a page flattened into an image, missing KPI elements, dishonest scales, split page breaks, overlapping elements, footer collisions, literal `[^1]` markers, or raw research tags.
 - Medium: alignment drift, rhythm repeats, decorative tells, or inconsistent chart labels.
 - Low: minor spacing or label polish.
 
@@ -35,7 +35,7 @@ Example finding: `[High] Slide 4 KPI row: '$420K' has no timeframe or benchmark;
 
 Ask once up front, and only for items the prompt or workspace does not already answer:
 
-- Output format: Word `.docx`, PDF, PowerPoint `.pptx`, or HTML. Chart or table exhibits for those formats are in scope. Full Excel workbook builds are not.
+- Output format: Google Docs or Slides, Word `.docx`, PDF, PowerPoint `.pptx`, or HTML. Chart or table exhibits for those formats are in scope. Full Excel workbook builds are not.
 - If the output is a deck: live presentation, or a standalone reading deck.
 - Whether a `brand-guidelines.md` file or a base template (`.pptx`, `.docx`, `.html`) should be followed.
 
@@ -54,6 +54,16 @@ Precedence. The user's base template and `brand-guidelines.md` set the brand loo
 ## Building the file
 
 Keep design decisions in this skill. When a matching format skill is installed (`pptx`, `docx`, `pdf`, or `xlsx`), use it for library APIs, package edits, theme writing, and schema validation. If no format skill is installed, still produce a valid file, then run the fallback checks in Step 5.
+
+Keep the file editable. The person receiving it should be able to fix a number without rebuilding the page.
+
+- Build charts as native chart objects with their data attached. Use an image only for a chart type the format cannot draw, and say so in the QA record.
+- Keep tables as real tables, text as text, and simple diagrams as shapes. Never deliver a page as one flattened screenshot.
+- Use the format's own title, heading, list, and caption styles or placeholders, so restyling and navigation work.
+
+Make it accessible. Give every meaningful image and chart alt text that states the takeaway and the key figures, not "bar chart." Mark decorative images as decorative. Give every slide a unique title, mark table header rows, and keep reading order the same as visual order.
+
+For Google Docs and Google Slides, build in the Google file itself when a connector or Google Workspace skill is available, rather than uploading a converted Office file. Rules are in section 6 of [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
 
 Confirm these silent layout traps before placing content. Details and commands live in [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
 
@@ -168,7 +178,7 @@ After generating the file, render it to page or slide images, inspect every imag
 
 ### Render, inspect, fix, re-verify
 
-1. Render. Convert `.pptx` and `.docx` to PDF with headless LibreOffice, export HTML with headless browser print-to-PDF, then convert the PDF to page images (`pdftoppm`). Inspect the exported pages, not the editor or browser preview.
+1. Render. Export Google files to PDF. Convert `.pptx` and `.docx` to PDF with headless LibreOffice, export HTML with headless browser print-to-PDF, then convert the PDF to page images (`pdftoppm`). Inspect the exported pages, not the editor or browser preview.
 2. Inspect every page. Open each slide or page image and run the eight gates. After staring at the generating code, it is easy to see the intended layout rather than the rendered one. Look especially for overlaps, footer collisions, numbers split from units, and chart labels that change style across charts.
 3. Fix, re-render, re-verify. Edit the source, regenerate the PDF from the edited file, re-render changed pages and any page whose breaks may have moved, and inspect again. Stop only when a full pass of every page finds no remaining defects.
 
@@ -178,22 +188,32 @@ This skill runs last, so any text it changes has skipped the earlier passes. If 
 
 ### File validity and placeholders
 
-Before delivery, confirm the file opens as a valid package. If the matching `pptx` or `docx` skill is installed, run its `validate.py` (pass the original template when the file was edited from one). If that skill is not installed, use the fallback package check in the handoff reference. A clean LibreOffice render is not proof that PowerPoint or Word will open the file without repair.
+Before delivery, confirm the file opens as a valid package. Skip this for native Google files. If the matching `pptx` or `docx` skill is installed, run its `validate.py` (pass the original template when the file was edited from one). If that skill is not installed, use the fallback package check in the handoff reference. A clean LibreOffice render is not proof that PowerPoint or Word will open the file without repair.
 
-Extract visible text and scan for leftover placeholders, including "Click to add title", "Click to add subtitle", lorem ipsum, `TODO`, `[insert`, unreplaced tokens such as `{{title}}` or `[Company]`, and dummy strings such as `xxx`. Also scan for literal `[^1]` markers and raw research tags.
+Then run the mechanical check from this skill's folder. It needs only Python 3 and never changes the file:
+
+```bash
+python3 scripts/check_deliverable.py report.docx --draft approved-draft.md
+```
+
+It reads `.docx`, `.pptx`, `.html`, `.md`, and `.txt`, and finds leftover placeholders, literal `[^1]` markers, footnotes without a reference, raw research tags, tracking parameters, missing alt text, and numbers or quotes that differ from the draft. Fix every `FAIL`. Judge every `WARN`, since some are fine. A clean result says nothing about whether the claims are true or the pages look right. If Python is not available, scan by hand using the list in the handoff reference.
+
+### Fresh-eyes review (high-stakes work)
+
+For work that will be published, or that informs a legal, medical, financial, or hard-to-reverse decision, have a separate agent or person inspect the final page images. Give them the images and the approved draft, not the generating code or your reasoning. Ask for visual defects, anything lost from the draft, and the one thing a skeptical reader would question first. They report and you fix. If no separate reviewer is available, inspect again in a new pass and record `self-reviewed`. When the four skills run together, this review and the one on the Evidence Brief are the two that matter most.
 
 ### Canonical gates
 
 Run every gate that applies on the rendered page images. Skip gate 5 when there are no charts, gate 6 when there are no KPIs, tables, or charts, gate 7 when the output is not a deck, and gate 8 when no brand file or base template was supplied. Record a gate that does not apply as skipped, with the reason, never as a pass:
 
-1. Format and canvas. Does the density match the chosen mode (live deck, reading deck, or report), do live slides pass the three-second glance test, is the slide canvas `13.33 x 7.5 in` (or the template size), and is a Word or PDF report on US Letter unless A4 was requested?
-2. AI failure modes and overflow. Are forced three-card grids, boxitis, decorative icons, gradients, centered paragraphs, title underlines, full-width accent bars, clipped labels, overlapping elements, footer collisions, numbers split from units, uneven card bottoms, and split PDF page breaks eliminated?
-3. Typography and alignment. Are fonts, sizes, locked headline positions, 45 to 90 character report line lengths, 120% to 145% line spacing, tabular numerals, and consistent chart label styling enforced on a consistent 8pt grid? Are the intended fonts installed in the render environment?
-4. Color and accessibility. Is the accent color reserved for emphasis, does all text meet 4.5:1 (or 3:1 for large text and graphics), and is meaning readable without relying on red/green alone?
-5. Chart integrity. Do all bar and area charts start at zero, are dual y-axes and spaghetti charts avoided, and are direct labels, greyed context series, and clean de-cluttering applied?
-6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables right-align tabular numbers, and does every exhibit carry units, timeframe, and a source line (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`) with zero invented data?
+1. Format and canvas. Does the density match the chosen mode, do live slides pass the three-second glance test, and is the canvas or page size right for the format or template?
+2. AI failure modes and overflow. Is every pattern in Step 2 gone, including clipped labels, overlaps, footer collisions, numbers split from units, and split page breaks?
+3. Typography and alignment. Do fonts, sizes, title positions, line lengths, spacing, and chart labels follow Step 3 on every page, and are the intended fonts installed in the render environment?
+4. Color and accessibility. Is the accent reserved for emphasis, does all text meet 4.5:1 (3:1 for large text and graphics), is meaning readable without color, and do charts and images have useful alt text?
+5. Chart integrity. Do bar and area charts start at zero, are dual y-axes and spaghetti charts avoided, are direct labels and grey context series used, and are charts native and editable?
+6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables align numbers right, and does every exhibit carry units, a timeframe, and a source line with zero invented data?
 7. Deck rhythm. Are there zero runs of three identical body layouts (ignoring the locked frame) or three text-only slides in a row?
-8. Brand and template consistency (if supplied). When a `brand-guidelines.md` file or base template was provided, are its masters, styles, fonts, colors, logos, and chart palette applied cleanly without breaking contrast, 60-30-10 restraint, or clipping guardrails?
+8. Brand and template consistency (if supplied). Are the masters, styles, fonts, colors, logos, and chart palette applied without breaking contrast, color restraint, or clipping rules?
 
 ### QA record
 
@@ -201,7 +221,7 @@ Leave a short gate-by-gate record in the chat reply or a separate sidecar note s
 
 ```
 QA record
-Format and canvas: [pptx / docx / html-pdf] [size confirmed]
+Format and canvas: [pptx / docx / html-pdf / google] [size confirmed]
 Render: [commands used]
 Gate 1: pass, fail, or skipped. [note]
 Gate 2: pass, fail, or skipped. [note]
@@ -213,7 +233,8 @@ Gate 7: pass, fail, or skipped. [note]
 Gate 8: pass, fail, or skipped. [note]
 Fixes: [what changed, then re-rendered]
 Copy changes: none, or list, checked against the approved draft
-Placeholders: none, or list
+Mechanical check: [FAIL and WARN counts, and which WARNs were accepted], or by hand
+Fresh-eyes review: [independent, self-reviewed, or not needed. Findings]
 File validity: pass, fallback, or skipped (reason)
 Unchecked: [items and why]
 ```

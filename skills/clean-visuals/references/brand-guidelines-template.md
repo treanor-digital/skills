@@ -13,8 +13,8 @@ Copy this template to `brand-guidelines.md` in your project root, beside the `cl
 
 Point to any existing template files you want the agent to build inside instead of starting from scratch. Leave blank any formats you do not use.
 
-- Slide deck template (`.pptx`): `[e.g., ./templates/company-deck.pptx]`. Export Google Slides or Keynote files to `.pptx` or PDF before this skill builds or audits them.
-- Document or report template (`.docx`): `[e.g., ./templates/report-base.docx]`. Export Google Docs to `.docx` or PDF first.
+- Slide deck template (`.pptx`): `[e.g., ./templates/company-deck.pptx]`. For a Google Slides template, give the link if the deliverable is a Google file, or export it to `.pptx`. Export Keynote files to `.pptx` or PDF before this skill builds or audits them.
+- Document or report template (`.docx`): `[e.g., ./templates/report-base.docx]`. For a Google Docs template, give the link if the deliverable is a Google file, or export it to `.docx`.
 - HTML/PDF report shell (`.html` / `.css`): `[e.g., ./templates/report-shell.html]`
 - Visual reference file (`.pdf`, sample deck, or screenshots): `[e.g., ./templates/sample-qbr.pdf]`
 

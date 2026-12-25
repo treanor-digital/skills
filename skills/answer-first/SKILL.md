@@ -89,6 +89,14 @@ Synthesize, do not summarize. A summary lists what you saw. A synthesis states t
 
 Synthesis example. A summary lists what you saw ("Interviews mentioned lead times, warehouse space, and vendor gaps"). A synthesis states the unified meaning ("Inbound bottlenecks come from fragmented vendor management").
 
+### Evidence strength (the apex cannot outrun the evidence)
+
+A clean pyramid can make a thin case look proven, so check strength as well as structure.
+
+- Certainty never rises on the way up. If the source says "may," the pillar and the headline cannot say "will." The same goes for turning a correlation into a cause, a plan into a result, one customer into "customers," or a vendor claim into a market fact.
+- Find the hinge. Name the one finding that, if wrong, would flip the recommendation. If it rests on a vendor claim, a single origin, or an unverified gap, say so next to the recommendation, and scale the ask to match, for example a pilot, a condition, or a checkpoint before the full commitment.
+- If the evidence does not support a recommendation yet, do not write one. Make the apex what is known, what is missing, and the next step that would settle it.
+
 ### Horizontal logic (grouping within a tier)
 
 Every sibling group at the same level must obey four rules.
@@ -145,7 +153,7 @@ The draft gives no figure, so the rewrite removes the vague qualifier and leaves
 
 ### What would change this recommendation, and the skeptic FAQ
 
-For proposals, audits, and strategy briefs, name the key assumption or threshold that would flip your recommendation, alongside the material limitations. A line like "This recommendation assumes renewal rates hold; if they fall below last year's level, option B is the better choice" tells the reader you have tested your own conclusion.
+For proposals, audits, and strategy briefs, turn the hinge finding from Step 3 into the assumption or threshold that would flip your recommendation, and state it alongside the material limitations. A line like "This recommendation assumes renewal rates hold; if they fall below last year's level, option B is the better choice" tells the reader you have tested your own conclusion.
 
 Add a short FAQ or pre-mortem of two or three questions that answers the hardest objections a skeptic will raise, such as cost, risk, timing, or why the alternatives were rejected. Keep each answer to one or two sentences.
 
@@ -157,12 +165,16 @@ Skip formal role charts on quick emails and routine updates. On proposals and st
 
 Before delivering any report, brief, memo, deck, proposal, or email, verify all seven gates. On a quick pass, run only gates 1, 6, and 7:
 
-1. Answer-first check. Can a busy reader get the core conclusion or ask in the first 15 to 30 seconds? Does the opening fit the message (BLUF for short, routine messages; SCQA for longer documents, bad news, or resistant readers)? Does it still work for each secondary reader, including if it is forwarded without context?
+1. Answer-first check. Can a busy reader get the conclusion or ask in the first 15 to 30 seconds, does the opening (BLUF or SCQA) fit the message, and does it still work for each secondary reader if it is forwarded without context?
 2. "So What?" check. Did every key section move past describing data to stating implications, business impact, and actions?
-3. Synthesis vs. summary check. Are middle-tier arguments unified claims rather than laundry lists of facts?
-4. MECE and same-kind check. Are sibling points non-overlapping, comprehensive, of the same logical type, and ordered intentionally (priority, time, structural, or deductive)?
+3. Synthesis and strength check. Are middle-tier arguments unified claims rather than lists of facts, and is no claim or headline more certain than its evidence?
+4. MECE and same-kind check. Are sibling points non-overlapping, comprehensive, of the same logical type, and ordered intentionally?
 5. Action-title check. Do the headings or slide titles read together as a coherent storyline?
-6. Recommendation specificity check. Does every recommendation name a concrete action, and where possible an owner and timeframe? Rewrite anything that reads like "consider," "explore," or "look into" by replacing the vague verb with the specific action already supported by the evidence. If the evidence does not name that action, keep the source's scope and flag the missing decision (for example, "consider improving retention" becomes "improve retention; the specific action is not yet chosen and needs the owner's confirmation"). Never invent a program, tactic, or owner the source does not support. For multi-stakeholder decisions, is it clear who decides?
-7. Credibility and wording check. Are vague qualifiers replaced with concrete numbers or named evidence where available? Are footnote markers still attached to their claims, and is every unverified gap still disclosed, as the exact state in a working draft or in plain language in the finished deliverable? For proposals and briefs, is the assumption that would change the recommendation stated, and are the skeptic's hardest questions answered? Then run [human-prose](../human-prose/SKILL.md) for the final wording and rhythm pass, along with any voice or brand rules that apply to this work. If the deliverable is a deck, report, or chart, finish with [clean-visuals](../clean-visuals/SKILL.md).
+6. Recommendation specificity check. Does every recommendation name a concrete action, and where possible an owner and timeframe? Replace "consider," "explore," or "look into" with the specific action the evidence supports. If the evidence does not name one, keep the source's scope and flag the missing decision (for example, "consider improving retention" becomes "improve retention; the specific action is not yet chosen and needs the owner's confirmation"). Never invent a program, tactic, or owner. For multi-stakeholder decisions, is it clear who decides?
+7. Credibility and wording check. Are vague qualifiers replaced where a figure exists, are footnote markers still attached to their claims, and is every unverified gap still disclosed? Is any claim stated with more certainty than its source? For proposals and briefs, is the hinge finding named and are the skeptic's hardest questions answered?
+
+For high-stakes work (published, or informing a legal, medical, financial, or hard-to-reverse decision), have a separate agent or person read the draft against the Evidence Brief before the wording pass. Give them the draft and the brief, not your reasoning. Ask for the strongest objection, any claim that outruns its evidence, and any gap that was dropped. If no separate reviewer is available, do it yourself in a new pass and call it self-reviewed in the reply.
+
+Then run [human-prose](../human-prose/SKILL.md) for the final wording and rhythm pass, along with any voice or brand rules that apply to this work. If the deliverable is a deck, report, or chart, finish with [clean-visuals](../clean-visuals/SKILL.md).
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).

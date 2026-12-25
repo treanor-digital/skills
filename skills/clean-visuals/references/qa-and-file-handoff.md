@@ -13,6 +13,7 @@ When a matching skill is installed, hand off file mechanics:
 | Slide deck (`.pptx`) | `clean-visuals` | Matching `pptx` skill, when installed |
 | Word report (`.docx`) | `clean-visuals` | Matching `docx` skill, when installed |
 | PDF processing (merge, split, forms, OCR) | `clean-visuals` for visual QA of pages | Matching `pdf` skill, when installed |
+| Google Docs or Slides | `clean-visuals` | Google connector or Google Workspace skill, when available |
 | Spreadsheet (`.xlsx`) | Out of scope, except charts shown as exhibits | Dedicated spreadsheet tooling, or a matching `xlsx` skill |
 
 If no format skill is installed, still build a valid file with the tools already in the environment, then run the fallback checks in section 4.
@@ -119,7 +120,9 @@ Programmatic `.docx` builders often trip strict OOXML validators on `w:tcPr` chi
 
 ### Placeholders
 
-Extract visible text (`pandoc` if available, otherwise unzip the slide or document XML and strip tags) and search for leftover template language. The scan is case-insensitive. Scan slide bodies, slide notes, slide masters, headers, and footers.
+Run `scripts/check_deliverable.py` first (see `SKILL.md` Step 5). It covers slide bodies, notes, headers, footers, and footnotes, but not slide masters or layouts, where prompt text is normal. Use the list below when the script cannot run or cannot read the format.
+
+Extract visible text (`pandoc` if available, otherwise unzip the slide or document XML and strip tags) and search for leftover template language. The scan is case-insensitive. Scan slide bodies, slide notes, headers, and footers.
 
 - `Click to add title`, `Click to add subtitle`, `Click to add text`
 - whole-word `lorem` and `ipsum` (do not flag longer words that merely contain those letters)
@@ -144,13 +147,27 @@ Apply these when the deliverable is a `.docx` report. The same KPI, table, chart
 - Body: one or two fonts, 10 to 12 pt body type, 45 to 90 character line length where the layout allows, and the same 60-30-10 color restraint as other reports.
 - OOXML table markup: keep `w:tcPr` children in schema order (`tcBorders`, then `shd`, then `tcMar`), and write border and margin sides as `top`, `left`, `bottom`, `right`. Strict validators flag the wrong order even when LibreOffice opens the file. Set cell shading with `w:val="clear"` and the color in `w:fill`. `clear` is a valid and expected value. Do not use `w:val="solid"`, which can render the cell black. Re-validate after any repair.
 
-## 6. QA record and audit output
+## 6. Google Docs and Slides rules
+
+Apply these when the deliverable is a native Google file. The same design, KPI, table, chart, and source-line rules still apply.
+
+- Canvas: read the presentation's actual page size before placing anything. A 16:9 Google deck is often `10 x 5.625 in`, not `13.33 x 7.5 in`. On that canvas, multiply this skill's positions, margins, and type sizes by 0.75 so they keep the same proportions.
+- Page setup: confirm US Letter and the margins in Docs. The default can follow the account's region.
+- Styles: use the Title, Heading, and Normal text styles in Docs, and the layout's title and body placeholders in Slides. Do not fake headings with bold.
+- Charts: build the chart in Google Sheets and insert it linked, so the numbers can be traced and updated. Check that people who receive the file are meant to see the linked sheet. If they are not, insert the chart unlinked, which makes it an image, and note that in the QA record.
+- Tables: use real tables with a pinned header row in Docs.
+- Footnotes: use real Docs footnotes. Slides has none, so use superscript numbers and a source line or a references slide.
+- Alt text: set it on every chart and meaningful image.
+- Rendering: export the file to PDF, rasterize it, and inspect every page as in section 3. If the tool cannot export, inspect a thumbnail of every slide, or record that visual QA could not be completed. For the mechanical check, export a `.docx` or `.pptx` copy and run the script on that.
+- Access: do not change sharing settings or send the file unless the user asks.
+
+## 7. QA record and audit output
 
 Design mode leaves the gate-by-gate record shown in `SKILL.md` Step 5. Fill every line. Put the QA record in the chat reply or a separate sidecar note, never inside the client-facing deliverable file. Use `skipped` only for a gate that does not apply (gate 5 with no charts, gate 6 with no KPIs, tables, or charts, gate 7 when the output is not a deck, gate 8 with no brand file or template) or for a check the environment could not run, and say why.
 
 Audit mode uses the severity-ranked shape in `SKILL.md` Modes. Render first, inspect every page, then list findings from Critical to Low. Do not rebuild the file in audit mode unless the user asks for a fix pass.
 
-## 7. Inspection cues
+## 8. Inspection cues
 
 These cues support the eight gates in `SKILL.md` Step 5. They are not a second checklist.
 

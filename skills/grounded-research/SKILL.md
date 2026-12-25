@@ -107,7 +107,9 @@ The Evidence Brief is a handoff artifact for the next skill, not the client deli
 
 Lead each finding with a plain "so what?" takeaway, ready for `answer-first`. The takeaway states the implication, not the search path.
 
-Separate raw citations from the narrative. Number footnotes in order of first appearance. In Markdown, use `[^1]`. In HTML, use linked superscripts (`<sup><a href="#ref-1">1</a></sup>` pointing to `id="ref-1"` in the References block), because browsers print `[^1]` as literal text. In PowerPoint `.pptx`, Word `.docx`, and PDF, render footnotes as real superscript numbers or endnotes, never as literal `[^1]` syntax. Treat footnote numbers as fixed IDs while the draft moves between skills. The last skill to run renumbers the markers and the References block together, once, in order of first appearance. For spreadsheets, map each reference to the Sources tab (dataset, origin, tier, date pulled, locator, gaps). Put a clean References block in the appendix so `clean-visuals` can pull exact source lines (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`) directly.
+Separate raw citations from the narrative. Number footnotes in order of first appearance and treat the numbers as fixed IDs while the draft moves between skills. The last skill to run renumbers the markers and the References block together, once. Footnote syntax for each output format, the References block, and the shared source line (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`) are in section 7 of the reference file.
+
+Carry the source's own certainty into the claim. Record "may," "estimated," "planned," or "associated with" as written, and copy the exact supporting passage into the brief for each load-bearing claim. That lets a reviewer check support without repeating the search, and stops a later skill from turning "may" into "will."
 
 Use the Evidence Brief template in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md): Hypothesis and Go/No-Go Criteria, Verified Findings Table, Disconfirming Evidence and Limitations, Unverified Gaps, and Numbered References Block.
 
@@ -125,13 +127,19 @@ The rewrite adds only figures that were opened and checked. It labels the vendor
 
 Before delivering, run the gates that fit the mode. Research mode runs gates 1 to 6 and skips gate 7. Audit mode runs gates 2 to 5 and gate 7, and skips gates 1 and 6 because an audit has no hypothesis or Evidence Brief to hand off. In audit mode, gate 5 needs a counter-evidence search only for the claims the draft's conclusion depends on. Record a gate that does not apply as skipped, with the reason, never as a pass.
 
-1. Scope check. Was the question checked for a baked-in stance, weak metric, or time anchor? Is there a Day-1 hypothesis, a 2 to 3 fact issue tree, falsifiable go/no-go criteria, written disproof tests, explicit "what would have to be true" assumptions, and the four search-discipline rules?
-2. Source-tier check. Was each document tiered on its own, including sponsored pages and off-beat coverage? Were origins counted rather than links? Is every proof source Tier 1 or Tier 2, or a labeled Tier 3 vendor claim? Are Tier 4 sources absent as proof?
-3. Trace, passage, and freshness check. Were quoted statistics traced to the primary study, were live pages opened, can each citation point to the supporting passage, were volatile facts dated, were retracted or superseded documents caught, and were dead links dropped? Are newer self-reported figures shown beside older audited ones rather than silently replacing them?
-4. Claim integrity check. Does every factual claim have a named source or one of the four unverified states? Is every number bound to its population, wording, period, and unit? Are estimates, inferences, proxies, and `self-reported` figures labeled?
-5. Adversarial check. Was each load-bearing claim tested against a written disproof, was at least one counter-evidence search run, and are conflicting numbers, sponsor bias, and material limitations stated bluntly?
-6. Handoff check. Does each finding lead with a "so what?" takeaway, do body claims use numbered footnotes in the format required by the output, and is there a clean References block with source lines `clean-visuals` can reuse (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`)?
-7. Audit severity check (audit mode). Are unsupported, outdated, or misquoted claims ranked `Critical`, `High`, `Medium`, or `Low`, each with the quoted line, the defect, which piece of a half-right claim is off, and the fix?
+1. Scope check. Did Step 1 run in full: premise check, hypothesis, issue tree, go/no-go criteria, written disproofs, assumptions, and search discipline?
+2. Source-tier check. Was each document tiered on its own, were origins counted rather than links, and is every proof source Tier 1, Tier 2, or a labeled Tier 3 vendor claim?
+3. Trace, passage, and freshness check. Were statistics traced to the primary study, does each citation point to a passage that supports the sentence, are volatile facts dated, and are retracted, superseded, and dead sources out?
+4. Claim integrity check. Does every claim have a named source or an unverified state, is every number bound to its population, wording, period, and unit, and does each claim keep its source's certainty? Are estimates, inferences, proxies, and `self-reported` figures labeled?
+5. Adversarial check. Was each load-bearing claim tested against a written disproof with at least one counter-evidence search, and are conflicts, sponsor bias, and limitations stated bluntly?
+6. Handoff check. Does each finding lead with a "so what?" takeaway, with numbered footnotes and a clean References block?
+7. Audit severity check (audit mode). Is each finding ranked, with the quoted line, the defect, which piece of a half-right claim is off, and the fix?
+
+### Fresh-eyes review (high-stakes work)
+
+The agent that did the research is a poor judge of it. When the work will be published, or informs a legal, medical, financial, or hard-to-reverse decision, have someone else check the brief before `answer-first` builds on it. Use a separate agent if the tool supports one and the user has not ruled it out. Give it the brief and the sources, not your reasoning. Ask it to open the source behind each load-bearing claim and report any claim the passage does not support. It reports and does not rewrite.
+
+If no separate reviewer is available, reopen the sources yourself in a new pass and record `self-reviewed`. Never record a self-review as independent.
 
 Leave a short Research QA record in the chat reply or a separate sidecar note. Never put the QA record inside the client-facing deliverable file:
 
@@ -149,6 +157,7 @@ Gate 7: pass, fail, or skipped. [note]
 Origins: [N URLs, 1 origin, or independent]
 Counter-evidence search: [query and result]
 Unverified gaps: [state and claim, or none]
+Fresh-eyes review: [independent, self-reviewed, or not needed. Findings]
 Date checked: [YYYY-MM-DD]
 ```
 

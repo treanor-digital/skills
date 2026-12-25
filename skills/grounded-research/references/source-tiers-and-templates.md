@@ -188,9 +188,9 @@ What would have to be true:
 
 ## Verified Findings
 
-| Claim | So what | Source tier | Origin count | Date checked | URL | Locator | Caveats |
+| Claim | So what | Source tier | Origin count | Date checked | URL | Locator and passage | Caveats |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [figure, population, wording, period, unit] | [implication for the decision] | [1 / 2 / 3 labeled] | [N URLs, 1 origin] | [YYYY-MM-DD] | [live URL] | [section, table, figure, or page] | [sample, sponsor, self-reported, proxy, conflict] |
+| [figure, population, wording, period, unit] | [implication for the decision] | [1 / 2 / 3 labeled] | [N URLs, 1 origin] | [YYYY-MM-DD] | [live URL] | [section, table, figure, or page: "exact supporting words"] | [sample, sponsor, self-reported, proxy, conflict] |
 
 Lead each finding in the narrative with the "so what?" takeaway, then the figure, then the footnote.
 
@@ -217,12 +217,12 @@ Lead each finding in the narrative with the "so what?" takeaway, then the figure
 Findings table rules:
 
 - One claim per row.
-- The Claim cell holds the figure, population, wording, period, and unit.
+- The Claim cell holds the figure, population, wording, period, and unit, at the source's own level of certainty ("may," "estimated," "planned").
 - The So what cell is the takeaway `answer-first` can lift.
 - Source tier is `1`, `2`, or `3 labeled`. Tier 4 does not appear.
 - Origin count uses `[N URLs, 1 origin]` when coverage is syndicated.
 - Date checked is required for pricing, stats, policies, and specs.
-- Locator names the passage, table, or figure that backs the sentence.
+- Locator and passage names where the support is and, for a load-bearing claim, quotes the exact words or table row. Keep the quote short.
 - Caveats hold sample size, sponsor, `self-reported`, proxy use, and conflicts.
 
 ## 7. Citation and footnote formatting
