@@ -31,6 +31,13 @@ List the "what would have to be true" assumptions behind the hypothesis. Each as
 
 Skip background that does not move a go/no-go criterion. An info dump is a failed scope, even when the pages are accurate.
 
+### Search discipline
+
+- Neutral plus disconfirming queries. Write neutral queries, never leading phrasing like `"why X is better"`, and pair each with an explicit counter-query (`"X limitations"`, `"X criticism"`, `"X failed"`).
+- Target primary hosts first. Aim directly at official docs, pricing pages, filings (`site:.gov`, `site:sec.gov`), or original PDFs (`filetype:pdf`) before settling for secondary summaries.
+- Anchor volatile queries to the current year. Include the current year when searching pricing, policies, stats, or specs so older pages do not crowd out live facts.
+- Clear stop rule. Stop searching once each go/no-go criterion is settled by a Tier 1 or Tier 2 source, or after 2 to 3 targeted angles return no primary proof. Then mark it `not found after searching` or `access-limited` instead of looping.
+
 ## Step 2: Source hierarchy and live verification
 
 Grade every source before using it. Full pass and fail examples live in [references/source-tiers-and-templates.md](./references/source-tiers-and-templates.md).
@@ -105,7 +112,7 @@ The rewrite adds only figures that were opened and checked. It labels the vendor
 
 Before delivering a research brief or an audit, verify all seven gates:
 
-1. Scope check. Was the question checked for a baked-in stance, weak metric, or time anchor? Is there a Day-1 hypothesis, a 2 to 3 fact issue tree, falsifiable go/no-go criteria, written disproof tests, and explicit "what would have to be true" assumptions?
+1. Scope check. Was the question checked for a baked-in stance, weak metric, or time anchor? Is there a Day-1 hypothesis, a 2 to 3 fact issue tree, falsifiable go/no-go criteria, written disproof tests, explicit "what would have to be true" assumptions, and the four search-discipline rules?
 2. Source-tier check. Was each document tiered on its own, including sponsored pages and off-beat coverage? Were origins counted rather than links? Is every proof source Tier 1 or Tier 2, or a labeled Tier 3 vendor claim? Are Tier 4 sources absent as proof?
 3. Trace, passage, and freshness check. Were quoted statistics traced to the primary study, were live pages opened, can each citation point to the supporting passage, were volatile facts dated, were retracted or superseded documents caught, and were dead links dropped? Are newer self-reported figures shown beside older audited ones rather than silently replacing them?
 4. Claim integrity check. Does every factual claim have a named source or one of the four unverified states? Is every number bound to its population, wording, period, and unit? Are estimates, inferences, proxies, and `self-reported` figures labeled?
