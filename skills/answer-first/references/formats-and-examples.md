@@ -76,6 +76,10 @@ Busy readers and executives read emails on mobile in under 30 seconds. Keep sent
 
 For short, routine emails with a receptive reader, use BLUF. For bad news or a skeptical recipient, use a short SCQA opening instead.
 
+### Pre-send recipient-lens check
+
+Before sending a high-stakes email, read the draft from the busy recipient's point of view: what will they assume, what decision or detail is missing, and what could be misread? Fix the substance, not optics.
+
 ### BLUF template
 
 - Subject line (action and context): [Action or decision needed], [specific topic] ([deadline if applicable])
@@ -86,6 +90,10 @@ For short, routine emails with a receptive reader, use BLUF. For bad news or a s
 ### SCQA template (bad news or skeptical readers)
 
 Keep the subject line format above, then open with one sentence each for Situation and Complication, and state the recommendation or ask right after. The rest follows the BLUF template.
+
+### Goal-aligned pushback (under 4 sentences)
+
+When pushing back on a decision, frame the disagreement around protecting the other person's goal, not opposing them. State the call clearly, give the concrete reason tied to their outcome, and propose the alternative in under 4 sentences. Keep real caveats intact. Never strip legitimate uncertainty.
 
 ### Before and after, operations email
 
