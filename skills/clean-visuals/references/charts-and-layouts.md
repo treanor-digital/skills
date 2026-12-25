@@ -1,6 +1,6 @@
 # Charts and layouts reference
 
-Companion reference for the [clean-visuals](../SKILL.md) skill. Use these concrete specifications when selecting charts, sizing slide canvases and reports, choosing colorblind-safe palettes, and formatting HTML-to-PDF reports. Render commands, file validity, Word report rules, and the QA record live in [qa-and-file-handoff.md](./qa-and-file-handoff.md). The canonical visual checklist is the eight gates in `SKILL.md` Step 5.
+Companion reference for the [clean-visuals](../SKILL.md) skill. Use these concrete specifications when selecting charts, sizing slide canvases and reports, choosing chart palettes, and formatting HTML-to-PDF reports. Render commands, file validity, Word report rules, and the QA record live in [qa-and-file-handoff.md](./qa-and-file-handoff.md). The canonical visual checklist is the eight gates in `SKILL.md` Step 5.
 
 ## 1. Chart selection by data relationship
 
@@ -55,7 +55,7 @@ Slide decks use `13.33 x 7.5 in`. Confirm the library did not default to a small
 
 Typographic guardrails from Matthew Butterick's Practical Typography: never underline body text (underlines signal hyperlinks), never set multi-line paragraphs in ALL CAPS (all caps belong only on short labels under one line, with 5% to 12% extra letterspacing), and use bold or italic sparingly, never both together.
 
-## 4. Color, contrast, and colorblind-safe palettes
+## 4. Color, contrast, and chart palettes
 
 Follow 60-30-10 restraint: roughly 60% neutral background (white or light off-white), 30% neutral structure and dark text, and 10% or less accent color reserved for the proving data point or primary callout.
 
@@ -65,23 +65,25 @@ WCAG 2.1 AA contrast minimums:
 - Graphical objects and UI components (chart bars, lines, scatter points, active borders): at least `3.0:1` against adjacent background colors.
 - Watch out for muted grey text on light grey or tinted KPI cards, which is one of the most common contrast failures in AI-generated reports.
 
-Default categorical palette. These hex values are darkened Okabe-Ito variants where the original failed 3:1 on white or on the `#F8FAFC` tint. Contrast ratios below use the WCAG formula. Every default chart color meets at least `3:1` for graphics and `4.5:1` for text on both backgrounds.
+Default categorical palette. The colors differ in lightness as well as hue. In simulated color blindness, all five stay distinguishable. In grayscale, only the first three do. Every color meets `3:1` for graphics on white and on the `#F8FAFC` tint. Contrast ratios use the WCAG formula. Lightness is CIE L*, from 0 (black) to 100 (white).
 
-| Color name | Hex code | Contrast on white | Contrast on `#F8FAFC` | Recommended role |
-| --- | --- | --- | --- | --- |
-| Blue | `#0072B2` | `5.19:1` | `4.96:1` | Primary accent or first series |
-| Vermilion | `#B55000` | `5.11:1` | `4.88:1` | High-emphasis contrast or negative alert (pair with label/arrow) |
-| Bluish green | `#007E5C` | `5.07:1` | `4.85:1` | Positive comparison or third series (safe alternative to pure green) |
-| Orange | `#966700` | `4.96:1` | `4.74:1` | Warm secondary highlight |
-| Sky blue | `#387597` | `5.05:1` | `4.83:1` | Supporting series |
-| Reddish purple | `#995B7D` | `5.06:1` | `4.84:1` | Additional categorical series |
-| Yellow | `#787221` | `4.97:1` | `4.75:1` | Additional categorical series; never use original Okabe-Ito yellow for text |
-| Black | `#000000` | `21.00:1` | `20.07:1` | Dark neutral baseline or reference line |
-| Context grey | `#64748B` | `4.76:1` | `4.55:1` | Context or baseline series |
+| Order | Color name | Hex code | Contrast on white | Contrast on `#F8FAFC` | Lightness | Recommended role |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Blue | `#005A8D` | `7.38:1` | `7.05:1` | 36 | Primary accent or first series |
+| 2 | Vermilion | `#D55E00` | `3.87:1` | `3.70:1` | 54 | High-emphasis contrast (graphics and large text only) |
+| 3 | Dark green | `#173931` | `12.60:1` | `12.05:1` | 21 | Third series |
+| 4 | Purple | `#B452C3` | `4.25:1` | `4.07:1` | 52 | Fourth series (graphics and large text only) |
+| 5 | Dark gold | `#5B4605` | `9.04:1` | `8.64:1` | 31 | Fifth series |
+| Context | Context grey | `#8490A0` | `3.24:1` | `3.10:1` | 59 | Context or baseline series (graphics only) |
+| Reference | Black | `#000000` | `21.00:1` | `20.07:1` | 0 | Target or reference line |
 
-Original Okabe-Ito hex values that fail the default rule, for reference only: Vermilion `#D55E00` (`3.87:1` white, `3.70:1` tint; graphics only, not small text), Bluish green `#009E73` (`3.42:1` / `3.27:1`; graphics only), Orange `#E69F00` (`2.25:1` / `2.15:1`; fill-only with a darker outline or direct label), Sky blue `#56B4E9` (`2.31:1` / `2.21:1`; fill-only), Reddish purple `#CC79A7` (`3.06:1` / `2.93:1`; fails on tint), Yellow `#F0E442` (`1.32:1` / `1.26:1`; fill-only with a dark border). Do not use those original failing hex values as default lines, small marks, or text.
+Set value labels, series names, and axis text in dark neutral (`#0F172A` or `#475569`), not in the series color. Vermilion, purple, and context grey do not meet `4.5:1` for small text.
 
-Recommended subsets: for 2 series use Blue (`#0072B2`) and Vermilion (`#B55000`), or context grey (`#64748B`) plus one accent. For 3 series add Bluish green (`#007E5C`). Keep categorical charts to 5 or fewer distinct colors; group remaining minor categories into "Other" in context grey (`#64748B`).
+Color alone is never enough, so label series directly. In grayscale, blue and dark gold look nearly the same, and so do vermilion and purple. If a chart with four or five series may be printed or photocopied without color, give each series its own line style, marker, or pattern, or split the chart into small multiples. In stacked bars and other charts where fills touch, put a 1 to 2 px white line between segments.
+
+Do not darken or lighten these colors to one shared contrast ratio. That gives every series the same lightness, which makes them merge in grayscale and for colorblind readers. If you replace a color, check the new set in grayscale and in a color blindness simulator.
+
+Recommended subsets: for one highlighted series use Blue (`#005A8D`) against context grey (`#8490A0`). For 2 series use Blue and Vermilion (`#D55E00`). For 3 series add Dark green (`#173931`). Keep categorical charts to 5 or fewer distinct colors and group the remaining minor categories into "Other" in context grey.
 
 ## 5. Layouts by item count and Gestalt grouping
 

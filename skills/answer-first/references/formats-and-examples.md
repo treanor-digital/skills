@@ -34,7 +34,7 @@ Use this skeleton for leadership reports, competitive assessments, business case
 5. Questions a skeptic will ask (proposals, audits, and strategy briefs):
    - Answer the 2 or 3 hardest objections in a short FAQ or pre-mortem after the recommendation or action plan. Typical questions are what it costs, what could go wrong, why not wait, and why the rejected options lost.
 6. Sources, limitations, and open gaps:
-   - Named primary and secondary sources, the full list of limitations and assumptions, and explicit disclosure of unverified gaps. Keep the exact unverified state from `grounded-research` when one is present (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`). Keep footnote markers attached to their claims.
+   - Named primary and secondary sources, the full list of limitations and assumptions, and explicit disclosure of unverified gaps. Keep the exact unverified state from `grounded-research` when one is present (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`) while drafting, and state the same gap in plain language in the finished deliverable. Keep footnote markers attached to their claims.
 
 ### Before and after, SaaS renewal report opening
 
@@ -54,11 +54,11 @@ Before (bottom-up audit log):
 > Over the past week we crawled 142 pages on your website, checked robots.txt, ran Lighthouse performance checks, reviewed schema markup, and tested 20 queries in ChatGPT and Perplexity. We found that GPTBot is blocked in robots.txt, only the homepage has Organization schema, and several service pages are under 300 words. Based on these findings, we put together a list of recommendations below.
 
 After (SCQA and governing thought):
-> We reviewed 142 pages on your website and tested 20 queries in ChatGPT and Perplexity. Three issues stand out: GPTBot is blocked in robots.txt, only the homepage has Organization schema, and several service pages are under 300 words. The question is which fixes to make first.
+> Three issues stand out on your website. GPTBot is blocked in robots.txt, only the homepage has Organization schema, and several service pages are under 300 words. The question is which fixes to make first.
 >
 > Recommendation: Unblock GPTBot in robots.txt, add Organization schema beyond the homepage, and expand the thin service pages.
 
-The draft does not report how often the site appeared in the 20 queries or how competitors performed, so the rewrite does not claim either.
+The 142-page crawl, the Lighthouse checks, and the 20 test queries move to the methodology note, because they describe the process rather than the decision. The draft does not report how often the site appeared in the 20 queries or how competitors performed, so the rewrite does not claim either.
 
 ## 2. Proposals and business cases
 
@@ -112,9 +112,9 @@ After (BLUF email):
 > - Most returns came from two product lines.
 > - A lot of those returns listed "wrong size" as the reason.
 >
-> Next step: If you agree, I will draft the new size guide for those two product lines. The October returns breakdown is attached.
+> Next step: Can you let me know if you agree, so the update lands before the holiday rush?
 
-The draft gives no return counts or percentages, so the rewrite keeps "most" and "a lot of" rather than inventing figures. If the counts are known, replace those words with the numbers.
+The draft gives no return counts or percentages, so the rewrite keeps "most" and "a lot of" rather than inventing figures. If the counts are known, replace those words with the numbers. The draft also does not offer to write the guide, attach a file, or set a reply date, so the rewrite does not either. Add an owner and a date if you have them.
 
 ### Before and after, client email
 
@@ -140,7 +140,7 @@ The draft does not mention competitors or a roadmap, so the rewrite does not add
 3. Action-title storyline test. Copy every slide headline into a blank list and read them top to bottom. They must form a complete, logical executive summary.
 4. Exhibit supports the title. Highlight the exact bar, row, metric, or trend line in the chart or table that proves the headline, and make it the most visually dominant element. Remove gridlines, legends, and labels that do not help prove the point. Do not make the reader hunt for the takeaway.
 5. Executive summary slide. One slide, two at most, placed right after the title slide and before any agenda or contents slide. No charts (small icons at most). Follow the same Situation, Complication, recommendation, benefits, and decision order as a report summary. Write each point as a bolded full-sentence takeaway followed by its supporting numbers as short sub-bullets. Reading only the bolded sentences, top to bottom, should tell the whole story.
-6. Every number is traceable. Give each figure on a slide its source, in the speaker notes or a small footnote (document, dataset, date pulled), so the presenter can answer "where's that from?" on the spot. In PowerPoint `.pptx` and Word `.docx`, render footnotes as real superscripts or endnotes, never as literal `[^1]` syntax. Use the shared source-line format `Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].` State key limitations on the slide where the number appears, as in reports.
+6. Every number is traceable. Every chart, table, and KPI carries a short source line on the slide in the shared format `Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].` Longer provenance (dataset, filters, method) goes in the speaker notes, so the presenter can answer "where's that from?" on the spot. A limitation that could change the decision goes on the slide in one short line, next to the number it affects. Every other caveat goes in the speaker notes for a live deck, or the appendix for a reading deck. In PowerPoint `.pptx` and Word `.docx`, render footnotes as real superscripts or endnotes, and in HTML as linked `<sup>` numbers, never as literal `[^1]` syntax.
 
 ### Example action-title storyline (5-slide retail sequence)
 

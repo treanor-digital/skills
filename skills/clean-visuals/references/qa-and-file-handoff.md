@@ -60,6 +60,8 @@ Use the same pair for a `.docx` report. Open every JPEG. Do not sample a few pag
 
 If `soffice` is not on `PATH`, try `libreoffice --headless --convert-to pdf`. On macOS, LibreOffice is usually `/Applications/LibreOffice.app/Contents/MacOS/soffice`. If neither is available, record that visual QA of the Office file could not be completed and do not claim the gates passed.
 
+If `pdftoppm` is missing, use any installed PDF rasterizer (PyMuPDF, or ImageMagick with Ghostscript), or open the PDF pages directly when the agent can view PDFs. `pdftoppm` ships with Poppler (`brew install poppler` on macOS, `apt install poppler-utils` on Debian or Ubuntu). If no page image can be viewed at all, record that visual QA could not be completed and do not claim the gates passed.
+
 ### HTML reports
 
 Export with a headless browser, then rasterize the PDF:
@@ -113,7 +115,7 @@ If a strict validator is installed, run it: the Open XML SDK `OpenXmlValidator`,
 
 JS slide generators can emit invalid bullet-size percentage attributes when using native bullet flags. When a strict validator is available, run it, repair, and re-validate, alongside bounding-box overlap checks.
 
-Programmatic `.docx` builders often trip strict OOXML validators on `w:tcPr` child order (`tcBorders`, `shd`, `tcMar`), border and margin side order (`top`, `left`, `bottom`, `right`), and `w:val="clear"` on shading, even when the file opens in LibreOffice. See the Word report rules below.
+Programmatic `.docx` builders often trip strict OOXML validators on `w:tcPr` child order (`tcBorders`, `shd`, `tcMar`) and border and margin side order (`top`, `left`, `bottom`, `right`), even when the file opens in LibreOffice. See the Word report rules below.
 
 ### Placeholders
 
@@ -124,8 +126,10 @@ Extract visible text (`pandoc` if available, otherwise unzip the slide or docume
 - `TODO`, `[insert`
 - Unreplaced tokens such as `{{title}}`, `{{company}}`, and template leftovers `[Company]` or `[Date]` when a real value was expected
 - Dummy strings such as whole-word `xxx`
+- Literal footnote syntax such as `[^1]`, except in Markdown output
+- Raw research tags in a finished deliverable (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`, `[N URLs, 1 origin]`). Restate these in plain language, including in the References block. Do not delete the gap they mark
 
-Do not flag benign bracketed labels that are real content. Any true leftover placeholder is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render.
+Do not flag benign bracketed labels that are real content. Any true leftover placeholder is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render. Literal footnote syntax and raw research tags are High. Convert or restate them, then re-render.
 
 ## 5. Word report rules
 
@@ -138,11 +142,11 @@ Apply these when the deliverable is a `.docx` report. The same KPI, table, chart
 - Tables: repeat the header row when a table crosses a page break. Right-align numbers, use consistent decimals, and keep source lines with the table.
 - Images and charts: size them to the content width. Do not let a figure overflow the margins or split across pages.
 - Body: one or two fonts, 10 to 12 pt body type, 45 to 90 character line length where the layout allows, and the same 60-30-10 color restraint as other reports.
-- OOXML table markup: keep `w:tcPr` children in schema order (`tcBorders`, then `shd`, then `tcMar`), write border and margin sides as `top`, `left`, `bottom`, `right`, and avoid `w:val="clear"` on shading. Strict validators flag these even when LibreOffice opens the file. Re-validate after any repair.
+- OOXML table markup: keep `w:tcPr` children in schema order (`tcBorders`, then `shd`, then `tcMar`), and write border and margin sides as `top`, `left`, `bottom`, `right`. Strict validators flag the wrong order even when LibreOffice opens the file. Set cell shading with `w:val="clear"` and the color in `w:fill`. `clear` is a valid and expected value. Do not use `w:val="solid"`, which can render the cell black. Re-validate after any repair.
 
 ## 6. QA record and audit output
 
-Design mode leaves the gate-by-gate record shown in `SKILL.md` Step 5. Fill every line. Put the QA record in the chat reply or a separate sidecar note, never inside the client-facing deliverable file. Use `skipped` only for gate 8 when no brand file or template was supplied, or for a check the environment could not run, and say why.
+Design mode leaves the gate-by-gate record shown in `SKILL.md` Step 5. Fill every line. Put the QA record in the chat reply or a separate sidecar note, never inside the client-facing deliverable file. Use `skipped` only for a gate that does not apply (gate 5 with no charts, gate 6 with no KPIs, tables, or charts, gate 7 when the output is not a deck, gate 8 with no brand file or template) or for a check the environment could not run, and say why.
 
 Audit mode uses the severity-ranked shape in `SKILL.md` Modes. Render first, inspect every page, then list findings from Critical to Low. Do not rebuild the file in audit mode unless the user asks for a fix pass.
 

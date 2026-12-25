@@ -17,7 +17,7 @@ Quick tests:
 
 - Can a skeptical reader open the same page or file and see the same figure? If no, it is not proof.
 - Does the source have a named publisher, a date, and a method or measurement? If no, drop it or keep it only as a lead.
-- Does the publisher benefit from the conclusion? If yes, it is Tier 3 until a Tier 1 or Tier 2 source confirms it.
+- Is the publisher making a persuasive or comparative claim it benefits from ("fastest," "buyers prefer us," "cuts costs 40%")? If yes, that claim is Tier 3 until a Tier 1 or Tier 2 source confirms it. This test does not demote facts the publisher has the authority to set or is legally accountable for, such as its own live price, product spec, policy, or audited filing. Those stay Tier 1 for that fact only.
 
 ### Tier the document, not the domain
 
@@ -77,6 +77,21 @@ Use one of these four states instead of a single unverified label:
 | `not checked` | The claim was out of budget or out of scope for this pass | The claim was verified |
 
 Failing to find evidence never proves a claim false. Say what source would settle the gap.
+
+### Plain wording for the finished deliverable
+
+The exact tags belong in the Evidence Brief and working drafts, where every skill can match them. Before the deliverable goes to its reader, replace each tag with plain wording that keeps the same meaning. Never drop the gap, and never make it sound more certain. This covers the References block too. The one exception is a spreadsheet's Sources tab, which keeps the tags as column values.
+
+| Working tag | Plain wording in the deliverable |
+| --- | --- |
+| `not found after searching` | "We looked for a source for this and did not find one." |
+| `access-limited` | "The source is behind a paywall or login, so we could not confirm this." |
+| `conflicting sources` | "Sources disagree on this figure," followed by both figures and dates |
+| `not checked` | "We have not verified this." |
+| `self-reported` | "The company reports..." or "According to the vendor..." |
+| `[4 URLs, 1 origin]` | "Four articles repeat the same original source." |
+
+`human-prose` makes this swap. If it is not in the chain, the last skill to run does it. Keep the tagged version in the sidecar note.
 
 ### Retraction and superseded documents
 
@@ -214,10 +229,11 @@ Findings table rules:
 
 Body footnotes:
 
-- In Markdown and HTML, use markdown footnotes (`[^1]`).
+- In Markdown, use markdown footnotes (`[^1]`).
+- In HTML, use linked superscripts (`<sup><a href="#ref-1">1</a></sup>`) that point to a matching `id="ref-1"` in the References block. Browsers do not convert `[^1]`, so it would show as literal text in the page and in any PDF exported from it.
 - In PowerPoint `.pptx`, Word `.docx`, and PDF, render footnotes as real superscript numbers or endnotes, never as literal `[^1]` syntax.
 - For spreadsheets, map each Evidence Brief reference to the Sources tab: dataset or title, origin count, source tier, date pulled, locator, URL, and known gaps.
-- Number footnotes in order of first appearance. Keep each marker attached to its claim if a later skill reorders sections.
+- Number footnotes in order of first appearance. Keep each marker attached to its claim if a later skill reorders sections. Treat footnote numbers as fixed IDs while the draft moves between skills. The last skill to run renumbers the markers and the References block together, once, in order of first appearance.
 - One footnote can support one claim. Do not hang a paragraph of mixed claims on a single vague citation.
 
 References block:
@@ -237,10 +253,12 @@ Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].
 Examples:
 
 ```
-Source: Vendor pricing page, mid-tier plan, checked 2026-12-25.
-Source: National statistics office, category revenue table, 2025.
-Source: Vendor customer survey, March 2024, n=412. Vendor claim, self-reported. [4 URLs, 1 origin].
+Source: [Vendor], Pricing page (mid-tier plan), December 2026. Checked 2026-12-25.
+Source: National statistics office, Category revenue table, 2025. Checked 2026-12-25.
+Source: [Vendor], Customer survey (n=412), March 2024. Checked 2026-12-25. Vendor claim, self-reported.
 ```
+
+Labels such as `Vendor claim, self-reported.` go after the shared format, never inside it. Origin counts go in the References block, as the tag in the Evidence Brief and in plain wording in the finished deliverable.
 
 Keep units, timeframes, and source names consistent between the findings table, the footnotes, and the `Source:` lines.
 
