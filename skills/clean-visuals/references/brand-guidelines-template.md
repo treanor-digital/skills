@@ -13,14 +13,14 @@ Copy this template to `brand-guidelines.md` in your project root, beside the `cl
 
 Point to any existing template files you want the agent to build inside instead of starting from scratch. Leave blank any formats you do not use.
 
-- Slide deck template (`.pptx`): `[e.g., ./templates/company-deck.pptx]`. Export Google Slides or Keynote files to `.pptx` or PDF before this skill builds or audits them.
-- Document or report template (`.docx`): `[e.g., ./templates/report-base.docx]`. Export Google Docs to `.docx` or PDF first.
+- Slide deck template (`.pptx`): `[e.g., ./templates/company-deck.pptx]`. For a Google Slides template, give the link if the deliverable is a Google file, or export it to `.pptx`. Export Keynote files to `.pptx` or PDF before this skill builds or audits them.
+- Document or report template (`.docx`): `[e.g., ./templates/report-base.docx]`. For a Google Docs template, give the link if the deliverable is a Google file, or export it to `.docx`.
 - HTML/PDF report shell (`.html` / `.css`): `[e.g., ./templates/report-shell.html]`
 - Visual reference file (`.pdf`, sample deck, or screenshots): `[e.g., ./templates/sample-qbr.pdf]`
 
 ## Color palette
 
-Keep 60-30-10 restraint: roughly 60% neutral background, 30% dark text and neutral structure, and 10% or less brand accent reserved for the proving data point or primary callout. If a brand accent fails WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and graphics) on your background, specify a darker text-safe shade below.
+Keep the page mostly neutral, with dark text and one main accent for the answer or the data that proves it. Use the secondary accent only when it carries meaning. If a brand accent fails WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and graphics) on your background, specify a darker text-safe shade below.
 
 | Role | Hex code | Notes |
 | --- | --- | --- |
