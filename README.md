@@ -13,9 +13,61 @@ This repository holds lightweight, practical `SKILL.md` files for AI coding and 
 
 The four skills form one pipeline for client-ready deliverables: `grounded-research`, then `answer-first`, then `human-prose`, then `clean-visuals`. First, establish what is true and provable with `grounded-research`, and keep a cited Evidence Brief. The Evidence Brief is an internal handoff artifact, not the client deliverable, unless the user asks for it. Next, structure the argument with `answer-first`, so the recommendation, supporting logic, and ask land in the right order, and carry the brief's footnotes and unverified-state labels forward. Then polish the wording and rhythm with `human-prose` without dropping those footnotes, source labels, or unverified states. Finally, design the slides, report layout, and charts with `clean-visuals`, converting footnotes to the output format and keeping the shared `Source:` line. When chaining the four skills, bundle any missing intake questions (sources, audience, format, brand/template) into one short opening message rather than stopping four separate times. QA records go in the chat reply or a separate sidecar note, never inside the client-facing deliverable file.
 
-## How to use
+## Install
 
-Copy a skill folder into your agent's skills directory:
+### Quick install (recommended)
+
+```bash
+npx skills add treanor-digital/skills
+```
+
+This command is interactive. It detects your agent and lets you pick skills.
+
+Install every skill globally:
+
+```bash
+npx skills add treanor-digital/skills --skill '*' -g
+```
+
+Install one skill:
+
+```bash
+npx skills add treanor-digital/skills --skill clean-visuals
+```
+
+Update installed skills:
+
+```bash
+npx skills update
+```
+
+### Claude Code plugin install
+
+Add this repository as a marketplace, then install the plugin pack:
+
+```text
+/plugin marketplace add treanor-digital/skills
+/plugin install treanor-digital-skills@treanor-digital
+```
+
+### Cursor UI import
+
+In Cursor, open **Settings > Rules > Add Rule > Remote Rule (GitHub)** and enter `https://github.com/treanor-digital/skills`.
+
+### Manual install (fallback)
+
+<details>
+<summary>Copy skill files by hand</summary>
+
+Clone the repository, then copy a skill folder into your agent's skills directory:
+
+```bash
+git clone https://github.com/treanor-digital/skills.git treanor-digital-skills
+mkdir -p .claude/skills
+cp -R treanor-digital-skills/skills/human-prose .claude/skills/human-prose
+```
+
+Or download a single `SKILL.md` file:
 
 ```bash
 mkdir -p .claude/skills/human-prose
@@ -45,5 +97,7 @@ curl -fsSL -o .claude/skills/clean-visuals/references/qa-and-file-handoff.md htt
 ```
 
 Claude Code reads skills from `.claude/skills/`, Cursor reads them from `.cursor/skills/`, and Codex reads them from `.codex/skills/`. To use a skill in a tool that has no skills folder, paste the contents of its `SKILL.md` into your project rules.
+
+</details>
 
 Maintained by [Treanor Digital](https://www.treanordigital.com). MIT licensed.
