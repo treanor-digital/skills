@@ -7,11 +7,22 @@ description: Edit or audit AI-drafted reports, memos, emails, and web copy to re
 
 Use this skill as a final editing pass on any written deliverable before it is handed over. The goal is not to ban individual words. The goal is to catch the phrasing, rhythm, structure, and formatting habits that make AI-drafted text recognizable, so the finished piece reads like it was written by a thoughtful person.
 
-This skill is Step 3 of the four-skill stack, after [grounded-research](../grounded-research/SKILL.md) and [answer-first](../answer-first/SKILL.md), and before [clean-visuals](../clean-visuals/SKILL.md). Keep footnotes, source labels (`self-reported`, vendor claim), material limitations, `Benchmark: not provided`, and the four unverified-state tags (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`) exactly as written.
+This skill is Step 3 of the four-skill stack, after [grounded-research](../grounded-research/SKILL.md) and [answer-first](../answer-first/SKILL.md), and before [clean-visuals](../clean-visuals/SKILL.md). Keep footnote markers, source labels (`self-reported`, vendor claim), material limitations, and `Benchmark: not provided`. If a linked skill is not installed, continue without it and say in the reply which pass was skipped.
+
+This skill also turns the research tags into plain language for the finished deliverable. Keep the meaning and never make a gap sound more certain:
+
+- `not found after searching` becomes "We looked for a source for this and did not find one."
+- `access-limited` becomes "The source is behind a paywall or login, so we could not confirm this."
+- `conflicting sources` becomes "Sources disagree on this figure," with both figures and dates.
+- `not checked` becomes "We have not verified this."
+- `self-reported` becomes "The company reports..." or "According to the vendor..."
+- `[4 URLs, 1 origin]` becomes "Four articles repeat the same original source."
+
+Leave the tags as they are when the text being edited is an Evidence Brief or another internal working draft.
 
 Quick pass: for a short email, apply the core wording rules and skip the full self-check list. Never skip source labeling or the no-invention rule.
 
-The rules draw on the real-world patterns documented in Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), empirical 2026 stylometry research from Graphite and Mnemosyne Research Labs on how current models write, and the editing practices of working editors.
+The rules draw on the real-world patterns documented in Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), a 2026 Graphite study of model-specific writing tells ([Inc. coverage](https://www.inc.com/chris-morris/wondering-if-ai-wrote-that-document-these-are-the-surprising-new-clues/91413963)), a 2025 University College Cork stylometry study on how uniform AI creative prose is ([summary](https://www.ucc.ie/en/news/2025/new-study-reveals-that-ai-cannot-fully-write-like-a-human.html)), and the editing practices of working editors.
 
 ## Modes
 
@@ -59,7 +70,7 @@ Use sentence case for headings ("Market channel structure," not "Market Channel 
 
 Default to plain prose paragraphs over bullet lists with bold lead-in labels ("**Point A:** explanation"). Use lists only for genuinely parallel, scannable items, and save boldface for real emphasis. One exception is an executive summary where each bullet is a full-sentence takeaway backed by numbers.
 
-Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:") and polite sign-offs ("I hope this helps!"). Cut throat-clearing filler. Source labels, caveats, limitations, `self-reported` tags, `Benchmark: not provided`, and the four unverified-state tags are content, not hedging. Keep them.
+Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:") and polite sign-offs ("I hope this helps!"). Cut throat-clearing filler. Source labels, caveats, limitations, `self-reported` tags, `Benchmark: not provided`, and unverified gaps are content, not hedging. Keep them, in plain wording where the list above calls for it.
 
 ## What makes prose feel human
 
@@ -79,7 +90,9 @@ This skill is an editorial pass for human readers, not a tool for getting past A
 
 ## Sourcing and links
 
-Replace vague attribution ("experts say," "industry reports show," "observers note") with a named, checkable source, or keep the exact unverified state from `grounded-research` when one is present (`not found after searching`, `access-limited`, `conflicting sources`, or `not checked`).
+Replace vague attribution ("experts say," "industry reports show," "observers note") with a named, checkable source, or keep the unverified gap from `grounded-research` when one is present, in the plain wording above.
+
+Many emails and web pages never went through research, so their claims have neither a source nor a tag. Do not invent either one. Leave the author's own first-hand statements alone (what they did, sell, charge, or saw). For any other factual claim with no source, keep the wording no stronger than the draft and list the claim in the reply as unsourced, so the author can confirm it or cut it.
 
 Strip tracking parameters such as `utm_source=` from any cited URL.
 
@@ -107,7 +120,7 @@ Before delivering any draft, scan it once from top to bottom:
 - Does the structure repeat dramatic one-line openers, fluff sandwiches, signposting, or stanceless endings, and does sentence length vary naturally?
 - Do any em dashes, bold-label bullet lists, Title Case headings, chatbot framing, or `utm_source=` parameters remain?
 - Could any sentence pass the portability test unchanged, and was any specific invented to make the text sound human?
-- Is every claim backed by a named source or the exact unverified state from `grounded-research` when one is present? Are footnotes, `self-reported` labels, and material limitations still in place?
+- Does every outside factual claim have a named source or a plainly stated gap, or is it listed in the reply as unsourced? Are footnotes, company-reported attributions, and material limitations still in place, with no raw research tags left in a finished deliverable?
 
 If a flagged word is the exact technical term or the clearest way to say something, keep it. Good judgment beats a mechanical find-and-replace.
 

@@ -1,6 +1,6 @@
 # Brand guidelines
 
-Copy this template to `brand-guidelines.md` in your project root, beside the `clean-visuals` skill, or paste it into your prompt. Fill in only what matters and delete or leave blank any optional lines. When a section is left blank, `clean-visuals` falls back to clean neutral defaults and the contrast-safe categorical chart palette.
+Copy this template to `brand-guidelines.md` in your project root, beside the `clean-visuals` skill, or paste it into your prompt. Fill in only what matters and delete or leave blank any optional lines. When a section is left blank, `clean-visuals` falls back to clean neutral defaults and its default categorical chart palette.
 
 ## Brand identity
 
@@ -28,8 +28,8 @@ Keep 60-30-10 restraint: roughly 60% neutral background, 30% dark text and neutr
 | Surface or subtle tint | `#F8FAFC` | Optional table header or callout tint |
 | Primary text | `#0F172A` | Dark neutral body and headline text |
 | Muted text | `#475569` | Sources, footnotes, axis labels (must pass 4.5:1 on background) |
-| Primary brand accent | `[#0072B2]` | Used strictly to highlight the proving bar, line, or takeaway |
-| Text-safe accent shade (optional) | `[#005A8D]` | Darker shade if primary accent fails 4.5:1 for small text |
+| Primary brand accent | `[#005A8D]` | Used strictly to highlight the proving bar, line, or takeaway |
+| Text-safe accent shade (optional) | `[Leave blank if unused]` | Darker shade if primary accent fails 4.5:1 for small text |
 | Secondary accent (optional) | `[Leave blank if unused]` | Supporting emphasis only |
 | Semantic positive | `[#007E5C]` | Pair with `+` or up arrow; never rely on color alone. Contrast `5.07:1` on white |
 | Semantic negative | `[#B55000]` | Pair with `-` or down arrow; never rely on color alone. Contrast `5.11:1` on white |
@@ -47,15 +47,14 @@ Specify fonts that are installed on the machine that will render or open the fil
 
 ## Chart palette
 
-List 2 to 6 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` defaults to the contrast-safe categorical palette. Every default series color must meet at least `3:1` for graphics and `4.5:1` for text on white and on `#F8FAFC`.
+List 2 to 5 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` uses its default categorical palette. Every series color must meet at least `3:1` against white and `#F8FAFC`. Pick colors that differ in lightness as well as hue, so they stay apart in grayscale and for colorblind readers. Keep chart text in the dark neutral or muted text color, not the series color.
 
-- Context or baseline series (grey): `#64748B` (contrast `4.76:1` on white, `4.55:1` on `#F8FAFC`)
-- Series 1 (primary proving series): `[#0072B2]` (`5.19:1` on white)
-- Series 2: `[#B55000]` (`5.11:1` on white)
-- Series 3: `[#007E5C]` (`5.07:1` on white)
-- Series 4 (optional): `[#966700]` (`4.96:1` on white)
-- Series 5 (optional): `[#995B7D]` (`5.06:1` on white)
-- Series 6 (optional): `[#387597]` (`5.05:1` on white)
+- Context or baseline series (grey): `#8490A0` (contrast `3.24:1` on white, graphics only)
+- Series 1 (primary proving series): `[#005A8D]` (`7.38:1` on white)
+- Series 2: `[#D55E00]` (`3.87:1` on white, graphics and large text only)
+- Series 3: `[#173931]` (`12.60:1` on white)
+- Series 4 (optional): `[#B452C3]` (`4.25:1` on white, graphics and large text only)
+- Series 5 (optional): `[#5B4605]` (`9.04:1` on white)
 
 ## Logo and mark rules
 

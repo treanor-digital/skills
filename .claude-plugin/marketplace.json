@@ -10,7 +10,6 @@
       "name": "treanor-digital-skills",
       "source": "./",
       "description": "Four-skill stack for client-ready deliverables: grounded-research, answer-first, human-prose, and clean-visuals.",
-      "version": "1.0.0",
       "category": "productivity",
       "tags": [
         "research",
