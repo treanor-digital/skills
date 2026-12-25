@@ -68,7 +68,7 @@ google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile -
 pdftoppm -jpeg -r 150 report.pdf ./qa-render/page
 ```
 
-`chromium` or `chromium-browser` can replace `google-chrome` when that is the installed binary. A fresh `--user-data-dir` keeps print-to-PDF from attaching to an already running browser. Include the print CSS in [charts-and-layouts.md](./charts-and-layouts.md) before export. Inspect the PDF page images, not the live browser layout.
+`chromium` or `chromium-browser` can replace `google-chrome` when that is the installed binary. A fresh `--user-data-dir` keeps print-to-PDF from attaching to an already running browser. If bare headless Chrome CLI hangs in a Linux sandbox, drive the system browser through a headless browser automation library instead. Include the print CSS in [charts-and-layouts.md](./charts-and-layouts.md) before export. Inspect the PDF page images, not the live browser layout.
 
 ### Existing PDFs
 
@@ -93,7 +93,11 @@ Fallback when no format skill is installed:
 3. For `.docx`, confirm `[Content_Types].xml`, `_rels/.rels`, and `word/document.xml` exist and parse as XML.
 4. Convert with LibreOffice and confirm the conversion finishes without an error.
 
-Record fallback validity as weaker than a format-skill validator. Do not treat a clean render as proof the Office file is valid.
+Record fallback validity as weaker than a format-skill validator. A clean LibreOffice render is not proof the Office file is valid.
+
+JS slide generators can emit invalid bullet-size percentage attributes when using native bullet flags. Run strict OOXML validation, repair, and re-validate, alongside bounding-box overlap checks.
+
+Programmatic `.docx` builders often trip strict OOXML validators on `w:tcPr` child order (`tcBorders`, `shd`, `tcMar`), border and margin side order (`top`, `left`, `bottom`, `right`), and `w:val="clear"` on shading, even when the file opens in LibreOffice. See the Word report rules below.
 
 ### Placeholders
 
@@ -118,6 +122,7 @@ Apply these when the deliverable is a `.docx` report. The same KPI, table, chart
 - Tables: repeat the header row when a table crosses a page break. Right-align numbers, use consistent decimals, and keep source lines with the table.
 - Images and charts: size them to the content width. Do not let a figure overflow the margins or split across pages.
 - Body: one or two fonts, 10 to 12 pt body type, 45 to 90 character line length where the layout allows, and the same 60-30-10 color restraint as other reports.
+- OOXML table markup: keep `w:tcPr` children in schema order (`tcBorders`, then `shd`, then `tcMar`), write border and margin sides as `top`, `left`, `bottom`, `right`, and avoid `w:val="clear"` on shading. Strict validators flag these even when LibreOffice opens the file. Re-validate after any repair.
 
 ## 6. QA record and audit output
 

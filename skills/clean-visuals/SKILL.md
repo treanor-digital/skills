@@ -13,7 +13,7 @@ This skill is the design and visual-standards layer. File-format mechanics for `
 
 ## Modes
 
-design is the default mode. Build the deck, report, table, or chart from scratch following the five steps below, then run the required render-and-inspect QA loop in Step 5.
+design is the default mode. Run the Step 0 intake check when needed, then build the deck, report, table, or chart from scratch following the five steps below, and finish with the required render-and-inspect QA loop in Step 5.
 
 audit mode inspects an existing screenshot, slide deck, Word document, or HTML/PDF report without rebuilding it. Render the file to page or slide images first (same commands as Step 5), inspect every page, and rank findings by severity. Use this output shape:
 
@@ -28,6 +28,16 @@ Severity ranks:
 - Low: minor spacing or label polish.
 
 Example finding: `[High] Slide 4 KPI row: '$420K' has no timeframe or benchmark; add the period and comparison delta`.
+
+## Step 0: Intake check (only when needed)
+
+Ask once up front, and only for items the prompt or workspace does not already answer:
+
+- Output format: Word `.docx`, PDF, PowerPoint `.pptx`, HTML, or Excel exhibits.
+- If the output is a deck: live presentation, or a standalone reading deck.
+- Whether a `brand-guidelines.md` file or a base template (`.pptx`, `.docx`, `.html`) should be followed.
+
+Never stop in the middle of the run for routine questions. When chaining `answer-first`, `human-prose`, and `clean-visuals`, bundle any missing intake questions into one short opening message. If the user is unavailable (for example, a scheduled run), proceed with sensible defaults and state them at the top: the format implied by the request or existing files, a reading deck when the audience is unspecified, US Letter for documents, and clean neutral defaults when no brand file or template is present.
 
 ## Brand guidelines and base templates (optional)
 
