@@ -120,7 +120,7 @@ Action-title example:
 Consult [references/formats-and-examples.md](./references/formats-and-examples.md) for full templates and before-and-after rewrites across:
 
 - Reports, audits, and strategy briefs
-- Emails and short memos (mobile-scannable, decision-first, explicit ask and deadline)
+- Emails and short memos (mobile-scannable, decision-first, explicit ask and deadline). For a high-stakes email, also run the pre-send recipient-lens check in the reference.
 - Slide decks and ghost decks (one takeaway per slide, action-title storyline)
 - Proposals and business cases (SCQA framing, option comparison, clear recommendation)
 - Status updates (headline status first, blockers and decisions needed, then details)
