@@ -1,19 +1,33 @@
 ---
 name: clean-visuals
-description: Design and audit executive slide decks, HTML and PDF reports, tables, and data visualizations using research-backed rules for hierarchy, typography, color, chart integrity, and print layout.
+description: Design and audit executive slide decks, HTML and PDF reports, Word documents, tables, and data visualizations using research-backed rules for hierarchy, typography, color, chart integrity, and print layout.
 ---
 
 # Clean visuals
 
-Use this skill when building or auditing a slide deck, an HTML or PDF report, a document with tables, or any data chart. It is the third pass in the stack, after [answer-first](../answer-first/SKILL.md) sets the structure and [human-prose](../human-prose/SKILL.md) polishes the wording. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
+Use this skill when building or auditing a slide deck, an HTML or PDF report, a Word document with tables, or any data chart. It is the third pass in the stack, after [answer-first](../answer-first/SKILL.md) sets the structure and [human-prose](../human-prose/SKILL.md) polishes the wording. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
 
 The working rule is simple: every visual element must carry meaning, and anything purely decorative gets cut. These standards draw on Edward Tufte's graphical integrity principles, Stephen Few's table and bullet-graph design, Cole Nussbaumer Knaflic's Storytelling with Data, Matthew Butterick's Practical Typography, Michael Alley's Assertion-Evidence framework, Nancy Duarte's three-second glance test, the Financial Times Visual Vocabulary, and The Economist's chart style guide.
 
+This skill is the design and visual-standards layer. File-format mechanics for `.pptx`, `.docx`, and `.pdf` belong to the matching format skill when one is installed (see Building the file). Spreadsheet workbooks (`.xlsx`) are out of scope here: `answer-first` owns spreadsheet structure, and formula, recalc, and workbook mechanics belong to dedicated spreadsheet tooling. Apply `clean-visuals` only to charts or tables that will appear as exhibits.
+
 ## Modes
 
-design is the default mode. Build the deck, report, table, or chart from scratch following the five steps below.
+design is the default mode. Build the deck, report, table, or chart from scratch following the five steps below, then run the required render-and-inspect QA loop in Step 5.
 
-audit mode inspects an existing screenshot, slide deck, or HTML/PDF report without rebuilding it. Flag each visual defect by naming the slide or page, the element, the broken rule, and the concrete fix, for example `"Slide 4 KPI row: '$420K' has no timeframe or benchmark; add the period and comparison delta"`.
+audit mode inspects an existing screenshot, slide deck, Word document, or HTML/PDF report without rebuilding it. Render the file to page or slide images first (same commands as Step 5), inspect every page, and rank findings by severity. Use this output shape:
+
+1. Summary: counts by severity, plus what could not be checked.
+2. Findings, highest severity first, one line each: `[severity] Slide or page, element: broken rule. Concrete fix.`
+3. Unchecked items, with the reason.
+
+Severity ranks:
+- Critical: clipping, overflow, unreadable contrast, invented data, leftover placeholders, or a file that fails validity.
+- High: missing KPI elements, dishonest scales, split page breaks, overlapping elements, or footer collisions.
+- Medium: alignment drift, rhythm repeats, decorative tells, or inconsistent chart labels.
+- Low: minor spacing or label polish.
+
+Example finding: `[High] Slide 4 KPI row: '$420K' has no timeframe or benchmark; add the period and comparison delta`.
 
 ## Brand guidelines and base templates (optional)
 
@@ -25,9 +39,19 @@ Base templates. When an editable template (`.pptx`, `.docx`, or `.html`/`.css`) 
 
 Precedence. The user's base template and `brand-guidelines.md` set the brand look, while `clean-visuals` guardrails still enforce legibility, 60-30-10 color restraint, WCAG 2.1 AA contrast (`4.5:1` normal text, `3:1` large text and chart elements), honest chart scales, and zero clipping or overflow. If a brand accent color or template default fails contrast or cramps text, adjust the text or label shade and flag the template issue rather than silently shipping unreadable output.
 
+## Building the file
+
+Keep design decisions in this skill. When a matching format skill is installed (`pptx`, `docx`, `pdf`, or `xlsx`), use it for library APIs, package edits, theme writing, and schema validation. If no format skill is installed, still produce a valid file, then run the fallback checks in Step 5.
+
+Confirm these silent layout traps before placing content. Details and commands live in [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
+
+- Slide canvas. This skill assumes 16:9 at `13.33 x 7.5 in`. `pptxgenjs` defaults `LAYOUT_16x9` to `10 x 5.625 in`. Set `LAYOUT_WIDE` (or the template's actual size) and confirm the real slide dimensions before using 13.33-inch coordinates.
+- Page size. Word libraries often default to A4. Use US Letter (`8.5 x 11 in`) unless the user or template asks for A4.
+- Fonts. Brand fonts such as Inter must be installed in the environment that renders the file. If a font is missing, the renderer substitutes another face and overflow checks become unreliable. Check installed fonts, install the brand font when possible, and leave extra slack in text boxes when substitution is likely.
+
 ## Step 1: Pick the format mode and lock the canvas
 
-The same evidence needs a different density depending on how it will be consumed. Choose one mode before placing anything, and see [references/charts-and-layouts.md](./references/charts-and-layouts.md) for exact 16:9 canvas dimensions, safe margins, minimum font sizes, and HTML-to-PDF print rules.
+The same evidence needs a different density depending on how it will be consumed. Choose one mode before placing anything, and see [references/charts-and-layouts.md](./references/charts-and-layouts.md) for exact 16:9 canvas dimensions, safe margins, minimum font sizes, Word report specs, and HTML-to-PDF print rules.
 
 ### Live presentation deck
 
@@ -47,6 +71,10 @@ Every content slide must stand on its own using one locked consulting anatomy:
 
 Open with a standalone executive summary page before any table of contents so a reader who stops after page one still gets the answer. Lead with benchmarked KPI callout blocks, use scannable tables and single-takeaway exhibits in the body, and push raw data and methodology to an appendix.
 
+### Word report (`.docx`)
+
+Use real heading styles rather than manual bold and size. Set US Letter and `0.75 in` to `1.0 in` margins. Put a running header or footer with page numbers. Keep each heading with the paragraph that follows it. Repeat table header rows when a table crosses a page break. Size images to the content width. Apply the same KPI, table, and source-line rules used for HTML and PDF reports. Full Word rules: [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
+
 ## Step 2: Eliminate AI visual failure modes
 
 AI-generated decks and reports fail in predictable ways. Check for every one of these patterns and remove it before styling anything else.
@@ -65,21 +93,21 @@ A raw big number with a one-word label communicates nothing. Every KPI callout r
 
 ### Default AI palettes and decorative filler
 
-Skip purple-to-blue gradients, meaningless icons (lightbulbs, gears, rockets, shields), generic 3D or stock illustrations, and centered body paragraphs. Centering belongs only on short cover titles or isolated single numbers.
+Skip purple-to-blue gradients, meaningless icons (lightbulbs, gears, rockets, shields), generic 3D or stock illustrations, and centered body paragraphs. Centering belongs only on short cover titles or isolated single numbers. Also skip title underlines, full-width accent bars or edge stripes along the header or footer, and single-side colored borders used as decoration.
 
 ### Silent overflow, clipping, and broken pagination
 
-Never shrink fonts to cram overflowing text into a box; cut the copy or split the slide or section instead. Check every rendered output for clipped labels, overlapping axis ticks, uneven card bottoms, muted grey text on tinted cards that fails contrast, and PDF page breaks that slice charts, cards, or table rows in half.
+Never shrink fonts to cram overflowing text into a box; cut the copy or split the slide or section instead. Check every rendered output for clipped labels, overlapping elements, overlapping axis ticks, uneven card bottoms, footer or source lines colliding with body content, numbers split from their units across a line break, muted grey text on tinted cards that fails contrast, and PDF page breaks that slice charts, cards, or table rows in half.
 
 ## Step 3: Lock typography, spacing, color, and rhythm
 
 ### Typography
 
-Use one or two fonts at most and three or four fixed text sizes: action title, section or callout, body, and source or footnote. Lock the headline size and exact top-left coordinates on every slide so titles never jump as the reader advances. In reports, keep body lines between 45 and 90 characters with 120% to 145% line spacing. Use tabular lining figures (`font-variant-numeric: tabular-nums`) in every table and KPI block so digits align cleanly down columns. Never underline body text (reserve underlines for links) and never set full paragraphs in all caps.
+Use one or two fonts at most and three or four fixed text sizes: action title, section or callout, body, and source or footnote. Lock the headline size and exact top-left coordinates on every slide so titles never jump as the reader advances. In reports, keep body lines between 45 and 90 characters with 120% to 145% line spacing. Use tabular lining figures (`font-variant-numeric: tabular-nums`) in every table and KPI block so digits align cleanly down columns. Never underline body text (reserve underlines for links) and never set full paragraphs in all caps. Keep chart label size, weight, and color consistent from chart to chart unless a difference carries meaning.
 
 ### Spacing and alignment
 
-Build layouts on an 8pt spacing scale with consistent margins on every slide or page. Left-align all body copy to a fixed grid. Sparse slides should not stretch text to fill empty space, and dense slides should never push content into the margins.
+Build layouts on an 8pt spacing scale with consistent margins on every slide or page. Left-align all body copy to a fixed grid. Sparse slides should not stretch text to fill empty space, and dense slides should never push content into the margins. Keep a visible gap between neighboring blocks so elements do not collide, and keep footer and source lines clear of body content.
 
 ### Color and contrast
 
@@ -121,17 +149,55 @@ Before: Source data shows October 2026 monthly recurring revenue of $420K, up 12
 
 After: A high-contrast KPI block displaying "$420K" in dark tabular numerals, labeled "Monthly recurring revenue," dated "October 2026," with "+12% vs. Sep 2026 ($375K)" directly underneath. If source data includes no prior period, the comparison line reads "Benchmark: not provided" rather than inventing a delta.
 
-## Step 5: Pre-delivery visual QA check
+## Step 5: Required render-and-inspect QA
 
-Run all eight gates on the rendered output (slides, screenshots, or exported PDF) before delivering (skip gate 8 if no brand file or base template was supplied):
+After generating the file, render it to page or slide images, inspect every image, fix defects, and re-render until a full pass finds nothing. Commands, fallbacks, and Word checks live in [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md). The eight gates below are the only visual checklist.
 
-1. Format and canvas. Does the density match the chosen mode (live deck, reading deck, or report), and do live slides pass the three-second glance test?
-2. AI failure modes and overflow. Are forced three-card grids, boxitis, decorative icons, gradients, centered paragraphs, clipped labels, uneven card bottoms, and split PDF page breaks eliminated?
-3. Typography and alignment. Are fonts, sizes, locked headline positions, 45 to 90 character report line lengths, 120% to 145% line spacing, and tabular numerals enforced on a consistent 8pt grid?
+### Render, inspect, fix, re-verify
+
+1. Render. Convert `.pptx` and `.docx` to PDF with headless LibreOffice, export HTML with headless browser print-to-PDF, then convert the PDF to page images (`pdftoppm`). Inspect the exported pages, not the editor or browser preview.
+2. Inspect every page. Open each slide or page image and run the eight gates. After staring at the generating code, it is easy to see the intended layout rather than the rendered one. Look especially for overlaps, footer collisions, numbers split from units, and chart labels that change style across charts.
+3. Fix, re-render, re-verify. Edit the source, regenerate the PDF from the edited file, re-render changed pages and any page whose breaks may have moved, and inspect again. Stop only when a full pass of every page finds no remaining defects.
+
+### File validity and placeholders
+
+Before delivery, confirm the file opens as a valid package. If the matching `pptx` or `docx` skill is installed, run its `validate.py` (pass the original template when the file was edited from one). If that skill is not installed, use the fallback package check in the handoff reference. A clean LibreOffice render is not proof that PowerPoint or Word will open the file without repair.
+
+Extract visible text and scan for leftover placeholders, including "Click to add title", "Click to add subtitle", lorem ipsum, `TODO`, `[insert`, unreplaced tokens such as `{{title}}` or `[Company]`, and dummy strings such as `xxx`.
+
+### Canonical gates
+
+Run all eight gates on the rendered page images (skip gate 8 if no brand file or base template was supplied):
+
+1. Format and canvas. Does the density match the chosen mode (live deck, reading deck, or report), do live slides pass the three-second glance test, is the slide canvas `13.33 x 7.5 in` (or the template size), and is a Word or PDF report on US Letter unless A4 was requested?
+2. AI failure modes and overflow. Are forced three-card grids, boxitis, decorative icons, gradients, centered paragraphs, title underlines, full-width accent bars, clipped labels, overlapping elements, footer collisions, numbers split from units, uneven card bottoms, and split PDF page breaks eliminated?
+3. Typography and alignment. Are fonts, sizes, locked headline positions, 45 to 90 character report line lengths, 120% to 145% line spacing, tabular numerals, and consistent chart label styling enforced on a consistent 8pt grid? Are the intended fonts installed in the render environment?
 4. Color and accessibility. Is the accent color reserved for emphasis, does all text meet 4.5:1 (or 3:1 for large text and graphics), and is meaning readable without relying on red/green alone?
 5. Chart integrity. Do all bar and area charts start at zero, are dual y-axes and spaghetti charts avoided, and are direct labels, greyed context series, and clean de-cluttering applied?
 6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables right-align tabular numbers, and does every exhibit carry units, timeframe, and a source line with zero invented data?
 7. Deck rhythm. Are there zero runs of three identical layouts or three text-only slides in a row?
 8. Brand and template consistency (if supplied). When a `brand-guidelines.md` file or base template was provided, are its masters, styles, fonts, colors, logos, and chart palette applied cleanly without breaking contrast, 60-30-10 restraint, or clipping guardrails?
+
+### QA record
+
+Leave a short gate-by-gate record with the deliverable so the run shows what was checked and fixed:
+
+```
+QA record
+Format and canvas: [pptx / docx / html-pdf] [size confirmed]
+Render: [commands used]
+Gate 1: pass or fail. [note]
+Gate 2: pass or fail. [note]
+Gate 3: pass or fail. [note]
+Gate 4: pass or fail. [note]
+Gate 5: pass or fail. [note]
+Gate 6: pass or fail. [note]
+Gate 7: pass or fail. [note]
+Gate 8: pass, fail, or skipped. [note]
+Fixes: [what changed, then re-rendered]
+Placeholders: none, or list
+File validity: pass, fallback, or skipped (reason)
+Unchecked: [items and why]
+```
 
 Maintained by [Treanor Digital](https://www.treanordigital.com).

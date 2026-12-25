@@ -1,6 +1,6 @@
 # Charts and layouts reference
 
-Companion reference for the [clean-visuals](../SKILL.md) skill. Use these concrete specifications when selecting charts, sizing slide canvases and reports, choosing colorblind-safe palettes, formatting HTML-to-PDF reports, and auditing rendered visuals.
+Companion reference for the [clean-visuals](../SKILL.md) skill. Use these concrete specifications when selecting charts, sizing slide canvases and reports, choosing colorblind-safe palettes, and formatting HTML-to-PDF reports. Render commands, file validity, Word report rules, and the QA record live in [qa-and-file-handoff.md](./qa-and-file-handoff.md). The canonical visual checklist is the eight gates in `SKILL.md` Step 5.
 
 ## 1. Chart selection by data relationship
 
@@ -48,6 +48,10 @@ Use these numeric defaults so slides and reports stay legible across screens, pr
 | Line spacing (leading) | `120% to 135%` | `125% to 140%` | `120% to 145%` of body size |
 | Spacing scale | `8 pt` / `8 px` multiples (`8, 16, 24, 32, 48`) | `8 pt` / `8 px` multiples | `8 pt` / `8 px` multiples |
 | Numeric figures | Tabular lining numerals on KPIs and axes | `font-variant-numeric: tabular-nums` | `font-variant-numeric: tabular-nums` |
+
+Word reports (`.docx`) use the Full-page report column: US Letter unless A4 is requested, `0.75 in` to `1.0 in` margins, real heading styles, and the same body, source, and line-length ranges. Confirm the page size after the file is written, because Word libraries often default to A4. Full Word rules are in [qa-and-file-handoff.md](./qa-and-file-handoff.md).
+
+Slide decks use `13.33 x 7.5 in`. Confirm the library did not default to a smaller 16:9 canvas before placing elements. See the canvas trap in [qa-and-file-handoff.md](./qa-and-file-handoff.md).
 
 Typographic guardrails from Matthew Butterick's Practical Typography: never underline body text (underlines signal hyperlinks), never set multi-line paragraphs in ALL CAPS (all caps belong only on short labels under one line, with 5% to 12% extra letterspacing), and use bold or italic sparingly, never both together.
 
@@ -143,16 +147,15 @@ Watch two common print traps:
 - Do not put one-time summary totals in `<tfoot>`, because print engines repeat `tfoot` at the bottom of every page of a multi-page table. Place final totals in the last `<tbody>` row with a bold top rule.
 - `break-inside: avoid` cannot save a single container taller than one printed page. Keep individual charts and cards well under one page height so they move cleanly instead of splitting mid-graphic.
 
-## 7. Pre-export visual audit checklist
+Export HTML to PDF with a headless browser, then inspect the PDF page images. The on-screen browser view is not the delivery check. Example:
 
-Run this check on the actual rendered slides, screenshots, or exported PDF before delivery:
+```bash
+google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile --no-pdf-header-footer --print-to-pdf=report.pdf report.html
+pdftoppm -jpeg -r 150 report.pdf ./qa-render/page
+```
 
-- No text is clipped, truncated, or overflowing its container, and no chart labels collide with bars, lines, or axis ticks.
-- Side-by-side cards or columns share consistent top and bottom alignment without stretched whitespace or cramped margins.
-- Every bar and area chart starts at zero, ranking charts are sorted by value, and no dual y-axes or 4+ slice pie charts remain.
-- Context series are neutral grey, only the proving series uses the accent color, and direct labels replace separate legends where space allows.
-- Every KPI block shows value, unit, label, timeframe, and benchmark (or marks a missing benchmark explicitly without inventing data).
-- All table numbers are right-aligned with `tabular-nums` and uniform decimal places; text is left-aligned; only headers and totals are bold; light horizontal rules replace heavy grid boxes.
-- All text passes 4.5:1 contrast (3:1 for large text and graphical marks), especially light grey labels on tinted backgrounds, and color is never the sole carrier of meaning.
-- Every exhibit displays explicit units, timeframe, and a bottom-left source line (`Source: [name], [date or period].`).
-- Multi-page PDFs have zero orphaned headings, zero split charts or KPI cards, and repeating `thead` headers on tables that cross page boundaries.
+Full render, validity, and re-verify steps are in [qa-and-file-handoff.md](./qa-and-file-handoff.md).
+
+## 7. Rendered inspection
+
+The canonical pre-delivery checklist is the eight gates in `SKILL.md` Step 5. Do not run a second, slightly different list from this file. After rendering every page to an image, inspect those images against those gates, including the print rules in section 6 for HTML and PDF reports.

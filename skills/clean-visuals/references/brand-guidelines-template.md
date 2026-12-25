@@ -36,11 +36,12 @@ Keep 60-30-10 restraint: roughly 60% neutral background, 30% dark text and neutr
 
 ## Typography
 
-Specify web-safe or installed fonts with fallback stacks. Keep tabular lining numerals (`font-variant-numeric: tabular-nums`) enabled for all tables and KPIs.
+Specify fonts that are installed on the machine that will render or open the file, and always list a fallback stack. A name such as Inter is fine only when that font is actually installed in the render environment (LibreOffice, the browser, or the client's PowerPoint or Word). If it is missing, the renderer substitutes another face and line breaks change. Note any font that must be installed before export. Keep tabular lining numerals (`font-variant-numeric: tabular-nums`) enabled for all tables and KPIs.
 
 - Heading font: `[e.g., Inter, "Helvetica Neue", Arial, sans-serif]`
 - Body font: `[e.g., Inter, "Helvetica Neue", Arial, sans-serif]`
 - Monospace or data font (optional): `[e.g., "JetBrains Mono", ui-monospace, monospace]`
+- Fonts that must be installed before render: `[e.g., Inter installed on the QA machine; otherwise fall back to Arial]`
 - Weight and case rules: `[e.g., Semi-bold sentence-case headings; regular 400 body; never all-caps paragraphs]`
 
 ## Chart palette
