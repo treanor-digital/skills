@@ -30,7 +30,7 @@ Traps to settle before placing anything:
 
 - Slide size. Specs here assume `13.33 x 7.5 in`. Some libraries and Google Slides default to `10 x 5.625 in`. Read the real size, and scale positions and type to it.
 - Page size. Word libraries often default to A4. Use US Letter unless asked otherwise.
-- Fonts. A font missing from the render machine gets substituted and changes line breaks. Use installed fonts, or leave about 10% slack.
+- Fonts. A font missing from the render machine gets substituted and changes line breaks. With no brand font, choose an installed family with several weights instead of settling for Arial, and list fallbacks. If the reader may not have it, embed it where its license allows, send a PDF, or leave about 10% slack.
 
 Keep the file editable and accessible: native charts with their data, real tables, real heading styles and placeholders, unique slide titles, and alt text that states each chart's takeaway and key figures. Use an image only for a chart the format cannot draw.
 
@@ -39,14 +39,24 @@ Keep the file editable and accessible: native charts with their data, real table
 Give each page one focal point that carries the answer. The first page of a report, or the summary slide, should make the answer the most visible thing on it. One highlighted answer box is a good way to do that.
 
 - Live deck: a sentence headline, one exhibit, few words. Explanations go in the notes, but a source line and any limitation that could change the decision stay on the slide.
-- Reading deck: each slide stands alone, with a full-sentence title, the exhibit, a short explanation, and a source line. Keep titles, source lines, and page numbers in the same place on every slide.
+- Reading deck: each slide stands alone, with a full-sentence title, the exhibit, a short explanation, and a source line. Keep titles, source lines, and page numbers in the same place on every slide. A deck that is emailed and then presented has to do both jobs, so design it as a reading deck and hold the text to what a presenter could leave on screen.
 - Report: answer first, then exhibits near the text they prove. Use page numbers when it runs past two pages.
 
 Choose the layout by the number of real items: one focal visual, two columns to compare, a table for five or more. Do not default to three cards, and vary the layout when the kind of evidence changes.
 
 Separate groups with space and alignment before adding boxes. Use a tint or border when it does a job, such as marking the answer or a warning. A box around everything marks nothing.
 
-If content does not fit, cut words or split the page. Never shrink type below the minimums or drop a number, caveat, source, or ask. Avoid a last page that is mostly empty by tightening or rebalancing.
+Make slides look designed, not typed:
+
+- Set a clear size jump between the title, the key number or phrase, and the body. If everything is close in size, nothing leads.
+- Keep the title to two lines and the opening slide's title to about 12 words. The detail goes under it.
+- Aim for about 60 words of body text beside a chart, and about 90 on a slide with no chart. Cut anything the title or chart already says.
+- Show quantities as a picture before reaching for a table or paragraph. A row of 40 slots with 6 marked as missed is faster than a sentence with percentages.
+- Keep tables to about five rows and short phrases. Move the reasoning out or split the slide.
+- Use the accent on what the reader should notice, such as the verdict, the key number, or the deciding bar, not only in the charts.
+- Fill the slide with intent. Enlarge the exhibit or the type before leaving the bottom third empty.
+
+These limits cut words, not substance. If content does not fit, cut words or split the page. Never shrink type below the minimums or drop a number, caveat, source, or ask. Avoid a last page that is mostly empty by tightening or rebalancing.
 
 Skip gradients, stock icons, 3D effects, drop shadows, title underlines, and centered paragraphs.
 
@@ -57,7 +67,7 @@ Skip gradients, stock icons, 3D effects, drop shadows, title underlines, and cen
 - Bars and areas start at zero. A line chart can use a shorter axis if it is clearly labeled. Avoid dual y-axes.
 - Label values and series directly when they fit. Use a legend when direct labels would clutter.
 - Mark events on the chart when they explain the change, and mark missing or uncounted data on the chart itself.
-- Every exhibit has units, a timeframe, and `Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].` Never estimate a missing value.
+- Every exhibit has units, a timeframe, and a source line: `Source: [Publisher], [Title], [period].` Add `Checked [YYYY-MM-DD]` only for outside sources that can change, not for the client's own records. Keep it to one line on a slide, and put the method in the notes or an appendix. Never estimate a missing value.
 - A headline number needs its unit, label, timeframe, and comparison. If there is no benchmark, say so.
 - Tables: text left, numbers right with aligned decimals, light row lines, bold only for headers and totals.
 
@@ -70,7 +80,7 @@ The chart picker, type sizes, tested palette, and print CSS are in [references/c
 This step is required. Commands and fallbacks are in [references/qa-and-file-handoff.md](./references/qa-and-file-handoff.md).
 
 1. Export to PDF, turn every page into an image, and open every one. The editor or browser view is not the check.
-2. Look for clipped text, overlaps, collisions with the footer, split charts or rows, stranded headings, a number separated from its unit, weak contrast, and uneven alignment. Then ask whether the first glance lands on the answer.
+2. Look for clipped text, overlaps, collisions with the footer, split charts or rows, stranded headings, a number separated from its unit, weak contrast, and uneven alignment. Then look at the pages side by side at thumbnail size. Does the first glance land on the answer, does each slide have one thing that leads, and does any slide read as a wall of text or a plain table that could be a picture?
 3. Fix, export again, and look again until a full pass is clean.
 4. Run the mechanical check from this skill's folder. It needs only Python 3 and changes nothing:
 

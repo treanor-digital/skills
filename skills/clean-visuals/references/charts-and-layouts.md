@@ -24,11 +24,12 @@ If the message is one or two numbers, use a headline number instead of a chart. 
 | --- | --- | --- | --- |
 | Page | `13.33 x 7.5 in` | `13.33 x 7.5 in` | US Letter |
 | Margins | `0.6 in` or more | `0.5 in` or more | `0.75` to `1 in` |
-| Title | 28 to 36 pt | 20 to 24 pt | 20 to 26 pt; sections 14 to 18 pt |
-| Body | 20 to 24 pt | 12 to 14 pt | 10 to 12 pt |
+| Title | 28 to 36 pt | 24 to 32 pt; opening slide up to 40 pt | 20 to 26 pt; sections 14 to 18 pt |
+| Key number or phrase | 48 pt or more | 28 to 54 pt | 20 to 32 pt |
+| Body | 20 to 24 pt | 14 to 18 pt | 10 to 12 pt |
 | Source line | 12 to 14 pt | 9 to 10 pt | 8.5 to 9.5 pt |
 
-Keep report lines to 45 to 90 characters with 120% to 145% line spacing. Use one or two fonts, steps of 8 for spacing, and `font-variant-numeric: tabular-nums` for numbers. On a different canvas, scale all of these in proportion.
+Keep report lines to 45 to 90 characters with 120% to 145% line spacing. These are ranges to design in, not targets to shrink to. Installed families that work well without a brand font include Avenir Next or Helvetica Neue on macOS and Aptos or Segoe UI on Windows. Use one or two fonts, steps of 8 for spacing, and `font-variant-numeric: tabular-nums` for numbers. On a different canvas, scale all of these in proportion.
 
 ## 3. Default palette
 

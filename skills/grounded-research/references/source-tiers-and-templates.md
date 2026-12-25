@@ -68,7 +68,7 @@ One claim per row. Quote the supporting passage for any claim the conclusion dep
 
 - Markdown: `[^1]`. HTML: `<sup><a href="#ref-1">1</a></sup>` linked to `id="ref-1"`, because browsers print `[^1]` as literal text. PowerPoint, Word, and PDF: real superscripts or endnotes.
 - Spreadsheet: a Sources tab with title, tier, origins, date pulled, locator, URL, and gaps.
-- Chart and table source line: `Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].` Vendor labels go after it.
+- Chart and table source line: `Source: [Publisher], [Title], [period].` Add `Checked [YYYY-MM-DD]` for outside sources that can change, not for the client's own records. Vendor labels go after it.
 - Remove `utm_` tracking parameters and dead links.
 
 ## 6. Audit format
