@@ -80,7 +80,7 @@ Failing to find evidence never proves a claim false. Say what source would settl
 
 ### Plain wording for the finished deliverable
 
-The exact tags belong in the Evidence Brief and working drafts, where every skill can match them. Before the deliverable goes to its reader, replace each tag with plain wording that keeps the same meaning. Never drop the gap, and never make it sound more certain.
+The exact tags belong in the Evidence Brief and working drafts, where every skill can match them. Before the deliverable goes to its reader, replace each tag with plain wording that keeps the same meaning. Never drop the gap, and never make it sound more certain. This covers the References block too. The one exception is a spreadsheet's Sources tab, which keeps the tags as column values.
 
 | Working tag | Plain wording in the deliverable |
 | --- | --- |
@@ -258,7 +258,7 @@ Source: National statistics office, Category revenue table, 2025. Checked 2026-1
 Source: [Vendor], Customer survey (n=412), March 2024. Checked 2026-12-25. Vendor claim, self-reported.
 ```
 
-Labels such as `Vendor claim, self-reported.` go after the shared format, never inside it. Origin counts stay in the References block.
+Labels such as `Vendor claim, self-reported.` go after the shared format, never inside it. Origin counts go in the References block, as the tag in the Evidence Brief and in plain wording in the finished deliverable.
 
 Keep units, timeframes, and source names consistent between the findings table, the footnotes, and the `Source:` lines.
 

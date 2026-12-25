@@ -24,8 +24,8 @@ audit mode inspects an existing screenshot, slide deck, Word document, or HTML/P
 3. Unchecked items, with the reason.
 
 Severity ranks:
-- Critical: clipping, overflow, unreadable contrast, invented data, leftover placeholders, or a file that fails validity.
-- High: missing KPI elements, dishonest scales, split page breaks, overlapping elements, or footer collisions.
+- Critical: clipping, overflow, unreadable contrast, invented data, leftover placeholders, a file that fails validity, or a number, caveat, source, or ask that is in the approved draft but missing from the layout (when a draft is available to compare).
+- High: missing KPI elements, dishonest scales, split page breaks, overlapping elements, footer collisions, literal `[^1]` markers, or raw research tags.
 - Medium: alignment drift, rhythm repeats, decorative tells, or inconsistent chart labels.
 - Low: minor spacing or label polish.
 
@@ -124,7 +124,7 @@ Build layouts on an 8pt spacing scale with consistent margins on every slide or 
 
 ### Color and contrast
 
-Apply 60-30-10 restraint: a neutral canvas (white or light off-white), dark neutral text, and one accent color reserved strictly for the data point, bar, or takeaway that proves the headline. If the accent appears everywhere, it highlights nothing. Meet WCAG 2.1 AA contrast minimums: at least 4.5:1 for normal text and 3:1 for large text and chart or UI elements. When a chart needs multiple categorical series, use the default categorical palette in the reference file, which separates series by lightness as well as hue, and pair color with direct labels or up and down markers so meaning never relies on red versus green alone.
+Apply 60-30-10 restraint: a neutral canvas (white or light off-white), dark neutral text, and one accent color reserved strictly for the data point, bar, or takeaway that proves the headline. If the accent appears everywhere, it highlights nothing. Meet WCAG 2.1 AA contrast minimums: at least 4.5:1 for normal text and 3:1 for large text and chart or UI elements. When a chart needs multiple categorical series, use the default categorical palette in the reference file, keep to its first three colors when the output may print in grayscale, and pair color with direct labels or up and down markers so meaning never relies on red versus green alone.
 
 ### Deck rhythm
 

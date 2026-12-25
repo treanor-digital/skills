@@ -127,9 +127,9 @@ Extract visible text (`pandoc` if available, otherwise unzip the slide or docume
 - Unreplaced tokens such as `{{title}}`, `{{company}}`, and template leftovers `[Company]` or `[Date]` when a real value was expected
 - Dummy strings such as whole-word `xxx`
 - Literal footnote syntax such as `[^1]`, except in Markdown output
-- Raw research tags in a finished deliverable (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`, `[N URLs, 1 origin]`). Restate these in plain language. Do not delete the gap they mark
+- Raw research tags in a finished deliverable (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`, `[N URLs, 1 origin]`). Restate these in plain language, including in the References block. Do not delete the gap they mark
 
-Do not flag benign bracketed labels that are real content. Any true leftover placeholder is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render.
+Do not flag benign bracketed labels that are real content. Any true leftover placeholder is a Critical defect. Replace it with real content or delete the unused placeholder, then re-render. Literal footnote syntax and raw research tags are High. Convert or restate them, then re-render.
 
 ## 5. Word report rules
 

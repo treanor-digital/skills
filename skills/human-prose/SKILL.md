@@ -7,7 +7,7 @@ description: Edit or audit AI-drafted reports, memos, emails, and web copy to re
 
 Use this skill as a final editing pass on any written deliverable before it is handed over. The goal is not to ban individual words. The goal is to catch the phrasing, rhythm, structure, and formatting habits that make AI-drafted text recognizable, so the finished piece reads like it was written by a thoughtful person.
 
-This skill is Step 3 of the four-skill stack, after [grounded-research](../grounded-research/SKILL.md) and [answer-first](../answer-first/SKILL.md), and before [clean-visuals](../clean-visuals/SKILL.md). Keep footnote markers, source labels (`self-reported`, vendor claim), material limitations, and `Benchmark: not provided`. If a linked skill is not installed, continue without it and say in the reply which pass was skipped.
+This skill is Step 3 of the four-skill stack, after [grounded-research](../grounded-research/SKILL.md) and [answer-first](../answer-first/SKILL.md), and before [clean-visuals](../clean-visuals/SKILL.md). Keep footnote markers, source attributions, material limitations, and `Benchmark: not provided`. If a linked skill is not installed, continue without it and say in the reply which pass was skipped.
 
 This skill also turns the research tags into plain language for the finished deliverable. Keep the meaning and never make a gap sound more certain:
 
@@ -18,9 +18,11 @@ This skill also turns the research tags into plain language for the finished del
 - `self-reported` becomes "The company reports..." or "According to the vendor..."
 - `[4 URLs, 1 origin]` becomes "Four articles repeat the same original source."
 
-Leave the tags as they are when the text being edited is an Evidence Brief or another internal working draft.
+Leave the tags as they are in an Evidence Brief, an internal working draft, or a spreadsheet's Sources tab. Everywhere else in a finished deliverable, including the References block, use the plain wording.
 
-Quick pass: for a short email, apply the core wording rules and skip the full self-check list. Never skip source labeling or the no-invention rule.
+If this is the last skill to run, renumber the footnote markers and the References block together, once, in order of first appearance. If `clean-visuals` runs next, leave the numbers alone.
+
+Quick pass: for a short email, apply the core wording rules and run only the last two items of the final self-check. Never skip source labeling or the no-invention rule.
 
 The rules draw on the real-world patterns documented in Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), a 2026 Graphite study of model-specific writing tells ([Inc. coverage](https://www.inc.com/chris-morris/wondering-if-ai-wrote-that-document-these-are-the-surprising-new-clues/91413963)), a 2025 University College Cork stylometry study on how uniform AI creative prose is ([summary](https://www.ucc.ie/en/news/2025/new-study-reveals-that-ai-cannot-fully-write-like-a-human.html)), and the editing practices of working editors.
 
@@ -70,7 +72,7 @@ Use sentence case for headings ("Market channel structure," not "Market Channel 
 
 Default to plain prose paragraphs over bullet lists with bold lead-in labels ("**Point A:** explanation"). Use lists only for genuinely parallel, scannable items, and save boldface for real emphasis. One exception is an executive summary where each bullet is a full-sentence takeaway backed by numbers.
 
-Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:") and polite sign-offs ("I hope this helps!"). Cut throat-clearing filler. Source labels, caveats, limitations, `self-reported` tags, `Benchmark: not provided`, and unverified gaps are content, not hedging. Keep them, in plain wording where the list above calls for it.
+Remove leftover chatbot framing before delivery: meta openers ("Here is a breakdown:") and polite sign-offs ("I hope this helps!"). Cut throat-clearing filler. Source attributions, caveats, limitations, `Benchmark: not provided`, and unverified gaps are content, not hedging. Keep them, in the plain wording listed above.
 
 ## What makes prose feel human
 
@@ -114,7 +116,7 @@ After: "Missed appointments cost shops time and money."
 
 ## Final self-check
 
-Before delivering any draft, scan it once from top to bottom:
+Before delivering a draft, scan it once from top to bottom. On a quick pass, run only the last two items:
 
 - Are any sentences carrying trailing -ing clauses, inflated significance phrases, tradeoff-dodging phrases, contrast scaffolds, or clusters of AI vocabulary?
 - Does the structure repeat dramatic one-line openers, fluff sandwiches, signposting, or stanceless endings, and does sentence length vary naturally?

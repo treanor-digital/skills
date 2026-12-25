@@ -7,7 +7,7 @@ description: Structure reports, executive briefs, memos, slide decks, proposals,
 
 Use this skill when writing, outlining, or editing any report, deck, brief, memo, proposal, status update, spreadsheet, or business email. It owns structure: what comes first, how the argument is grouped, and what each heading says. It is Step 2 of the four-skill stack: [grounded-research](../grounded-research/SKILL.md), then this skill, then [human-prose](../human-prose/SKILL.md), then [clean-visuals](../clean-visuals/SKILL.md). If a `grounded-research` Evidence Brief exists, build the outline from its findings and carry its footnotes and unverified-state labels forward. The Evidence Brief is an internal handoff artifact, not the client deliverable, unless the user asks for it. If a linked skill is not installed, continue without it and say in the reply which pass was skipped.
 
-Quick pass: for a short email or one-page note, apply the core answer-first rules and skip the full seven-gate record. Never skip source labels, footnote markers, or the no-invention rule.
+Quick pass: for a short email or one-page note, apply the core answer-first rules and run only gates 1, 6, and 7 in Step 6. Never skip source labels, footnote markers, or the no-invention rule.
 
 ## Why answer-first writing works
 
@@ -135,7 +135,7 @@ The one-takeaway-per-exhibit rule applies to reports as well as decks. Include a
 
 ### Concrete numbers over weasel words
 
-Replace vague qualifiers ("grew significantly," "strong traction," "much faster," "a lot of customers") with the real figure, date, or named evidence behind them. If you do not have the figure, say what is known and keep the exact unverified state from `grounded-research` when one is present, rather than inventing a number or hiding behind an adverb.
+Replace vague qualifiers ("grew significantly," "strong traction," "much faster," "a lot of customers") with the real figure, date, or named evidence behind them. If you do not have the figure, say what is known and name the gap (keeping the exact unverified state from `grounded-research` in a working draft), rather than inventing a number or hiding behind an adverb.
 
 Before: "Support tickets dropped significantly after the new help center launched."
 
@@ -155,7 +155,7 @@ Skip formal role charts on quick emails and routine updates. On proposals and st
 
 ## Step 6: Pre-delivery QA check
 
-Before delivering any report, brief, memo, deck, proposal, or email, verify all seven gates:
+Before delivering any report, brief, memo, deck, proposal, or email, verify all seven gates. On a quick pass, run only gates 1, 6, and 7:
 
 1. Answer-first check. Can a busy reader get the core conclusion or ask in the first 15 to 30 seconds? Does the opening fit the message (BLUF for short, routine messages; SCQA for longer documents, bad news, or resistant readers)? Does it still work for each secondary reader, including if it is forwarded without context?
 2. "So What?" check. Did every key section move past describing data to stating implications, business impact, and actions?

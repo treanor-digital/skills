@@ -32,7 +32,7 @@ Never stop in the middle of the run. When chaining skills in the stack, bundle a
 
 Before searching, check whether the question bakes in a stance, a weak metric, or a time anchor. Restate it if the premise is loaded. Checking facts cannot repair a question that already assumes the answer.
 
-Start with a Day-1 hypothesis: one falsifiable sentence stating what you currently believe and what decision it would change. Then build a small MECE issue tree of the 2 to 3 facts that would confirm or kill that hypothesis. Stop collecting once those facts are settled or marked unverified.
+Start with a Day-1 hypothesis: one falsifiable sentence stating what you currently believe and what decision it would change. Then build a small MECE issue tree of the 2 to 3 facts that would confirm or kill that hypothesis. Stop collecting when the stop rule under Search discipline is met.
 
 Write falsifiable go/no-go criteria before searching. A go criterion is a concrete threshold, such as "list price for the mid-tier plan is at or below $49 per month on the live pricing page." A no-go criterion is the result that would kill the hypothesis.
 
@@ -47,7 +47,7 @@ Skip background that does not move a go/no-go criterion. An info dump is a faile
 - Neutral plus disconfirming queries. Write neutral queries, never leading phrasing like `"why X is better"`, and pair each with an explicit counter-query (`"X limitations"`, `"X criticism"`, `"X failed"`).
 - Target primary hosts first. Aim directly at official docs, pricing pages, filings (`site:.gov`, `site:sec.gov`), or original PDFs (`filetype:pdf`) before settling for secondary summaries.
 - Anchor volatile queries to the current year. Include the current year when searching live pricing, policies, or specs so older pages do not crowd out live facts. Also run one query without a year (or `site:sec.gov`) to find the latest audited or official figure. A newer `self-reported` figure never silently overrides an older audited figure.
-- Clear stop rule. Stop searching on a go/no-go criterion when it is settled by a Tier 1 source (or by a Tier 2 source whose cited primary was opened and matched) and the counter-evidence search in Step 4 has been run. Also stop after 2 to 3 targeted angles return no primary proof, and mark the claim `not found after searching` or `access-limited` instead of looping.
+- Clear stop rule. Stop searching on a go/no-go criterion when it is settled by a Tier 1 source (or by a Tier 2 source whose cited primary was opened and matched) and the counter-evidence search in Step 4 has been run. Also stop after 2 to 3 targeted angles return no primary proof, and mark the claim `not found after searching`, `access-limited`, or `conflicting sources` instead of looping.
 
 ## Step 2: Source hierarchy and live verification
 

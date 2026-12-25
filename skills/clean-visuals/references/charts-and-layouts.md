@@ -65,7 +65,7 @@ WCAG 2.1 AA contrast minimums:
 - Graphical objects and UI components (chart bars, lines, scatter points, active borders): at least `3.0:1` against adjacent background colors.
 - Watch out for muted grey text on light grey or tinted KPI cards, which is one of the most common contrast failures in AI-generated reports.
 
-Default categorical palette. The colors differ in lightness as well as hue, so series stay apart in grayscale print and under common color blindness. Every color meets `3:1` for graphics on white and on the `#F8FAFC` tint. Contrast ratios use the WCAG formula. Lightness is CIE L*, from 0 (black) to 100 (white).
+Default categorical palette. The colors differ in lightness as well as hue. In simulated color blindness, all five stay distinguishable. In grayscale, only the first three do. Every color meets `3:1` for graphics on white and on the `#F8FAFC` tint. Contrast ratios use the WCAG formula. Lightness is CIE L*, from 0 (black) to 100 (white).
 
 | Order | Color name | Hex code | Contrast on white | Contrast on `#F8FAFC` | Lightness | Recommended role |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Default categorical palette. The colors differ in lightness as well as hue, so s
 
 Set value labels, series names, and axis text in dark neutral (`#0F172A` or `#475569`), not in the series color. Vermilion, purple, and context grey do not meet `4.5:1` for small text.
 
-Color alone is never enough. Some pairs are closer than others (vermilion and purple have similar lightness, as do blue and dark gold), so label series directly. In stacked bars and other charts where fills touch, put a 1 to 2 px white line between segments. In line charts that may print in black and white, also vary the line style or marker.
+Color alone is never enough, so label series directly. In grayscale, blue and dark gold look nearly the same, and so do vermilion and purple. If a chart with four or five series may be printed or photocopied without color, give each series its own line style, marker, or pattern, or split the chart into small multiples. In stacked bars and other charts where fills touch, put a 1 to 2 px white line between segments.
 
 Do not darken or lighten these colors to one shared contrast ratio. That gives every series the same lightness, which makes them merge in grayscale and for colorblind readers. If you replace a color, check the new set in grayscale and in a color blindness simulator.
 
