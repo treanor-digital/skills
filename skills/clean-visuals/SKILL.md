@@ -5,11 +5,13 @@ description: Design and audit executive slide decks, HTML and PDF reports, Word 
 
 # Clean visuals
 
-Use this skill when building or auditing a slide deck, an HTML or PDF report, a Word document with tables, or any data chart. It is the third pass in the stack, after [answer-first](../answer-first/SKILL.md) sets the structure and [human-prose](../human-prose/SKILL.md) polishes the wording. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
+Use this skill when building or auditing a slide deck, an HTML or PDF report, a Word document with tables, or any data chart. It is the last pass in the four-skill stack: [grounded-research](../grounded-research/SKILL.md), [answer-first](../answer-first/SKILL.md), [human-prose](../human-prose/SKILL.md), then this skill. Carry Evidence Brief footnotes, source labels, and unverified-state tags forward onto exhibits and source lines. Structure decides what each slide or page says, wording decides how it reads, and this skill decides what the reader's eye lands on first.
+
+Quick pass: for a single chart, apply the core contrast, scale, and source-line rules and skip the full eight-gate record when the user asked only for that chart. Never skip source labeling, contrast, or the no-invention rule.
 
 The working rule is simple: every visual element must carry meaning, and anything purely decorative gets cut. These standards draw on Edward Tufte's graphical integrity principles, Stephen Few's table and bullet-graph design, Cole Nussbaumer Knaflic's Storytelling with Data, Matthew Butterick's Practical Typography, Michael Alley's Assertion-Evidence framework, Nancy Duarte's three-second glance test, the Financial Times Visual Vocabulary, and The Economist's chart style guide.
 
-This skill is the design and visual-standards layer. File-format mechanics for `.pptx`, `.docx`, and `.pdf` belong to the matching format skill when one is installed (see Building the file). Spreadsheet workbooks (`.xlsx`) are out of scope here: `answer-first` owns spreadsheet structure, and formula, recalc, and workbook mechanics belong to dedicated spreadsheet tooling. Apply `clean-visuals` only to charts or tables that will appear as exhibits.
+This skill is the design and visual-standards layer. It covers `.pptx`, `.docx`, `.pdf`, and HTML, plus chart and table exhibits intended for slides or reports. File-format mechanics for `.pptx`, `.docx`, and `.pdf` belong to the matching format skill when one is installed (see Building the file). Full `.xlsx` workbook mechanics (formulas, recalc, and tab structure) stay with dedicated spreadsheet tooling. `answer-first` owns spreadsheet structure. Apply `clean-visuals` chart, contrast, and source-line rules to charts or tables that will appear as exhibits.
 
 ## Modes
 
@@ -33,17 +35,17 @@ Example finding: `[High] Slide 4 KPI row: '$420K' has no timeframe or benchmark;
 
 Ask once up front, and only for items the prompt or workspace does not already answer:
 
-- Output format: Word `.docx`, PDF, PowerPoint `.pptx`, HTML, or Excel exhibits.
+- Output format: Word `.docx`, PDF, PowerPoint `.pptx`, or HTML. Chart or table exhibits for those formats are in scope. Full Excel workbook builds are not.
 - If the output is a deck: live presentation, or a standalone reading deck.
 - Whether a `brand-guidelines.md` file or a base template (`.pptx`, `.docx`, `.html`) should be followed.
 
-Never stop in the middle of the run for routine questions. When chaining `answer-first`, `human-prose`, and `clean-visuals`, bundle any missing intake questions into one short opening message. If the user is unavailable (for example, a scheduled run), proceed with sensible defaults and state them at the top: the format implied by the request or existing files, a reading deck when the audience is unspecified, US Letter for documents, and clean neutral defaults when no brand file or template is present.
+Never stop in the middle of the run for routine questions. When chaining `grounded-research`, `answer-first`, `human-prose`, and `clean-visuals`, bundle any missing intake questions into one short opening message. If the user is unavailable (for example, a scheduled run), proceed with sensible defaults and state them at the top: the format implied by the request or existing files, a reading deck when the audience is unspecified, US Letter for documents, and clean neutral defaults when no brand file or template is present.
 
 ## Brand guidelines and base templates (optional)
 
 Before building from scratch, check whether the user supplied or pointed to a `brand-guidelines.md` file (in the project root, beside this skill, or passed in the prompt) or an existing base template (`.pptx`, `.docx`, `.html`/`.css`, `.pdf`, or reference screenshots).
 
-Brand guidelines. If a `brand-guidelines.md` file is present, apply its brand colors, fonts, logo placement, and chart palette first. If no brand file is provided, use clean neutral defaults and the Okabe-Ito chart palette in [references/charts-and-layouts.md](./references/charts-and-layouts.md). Users can copy and fill out [references/brand-guidelines-template.md](./references/brand-guidelines-template.md) to set up their own brand file and template paths.
+Brand guidelines. If a `brand-guidelines.md` file is present, apply its brand colors, fonts, logo placement, and chart palette first. If no brand file is provided, use clean neutral defaults and the contrast-safe categorical palette in [references/charts-and-layouts.md](./references/charts-and-layouts.md). Users can copy and fill out [references/brand-guidelines-template.md](./references/brand-guidelines-template.md) to set up their own brand file and template paths.
 
 Base templates. When an editable template (`.pptx`, `.docx`, or `.html`/`.css`) is provided, work inside its existing slide masters, paragraph styles, margins, headers, footers, and content placeholders rather than drawing ad-hoc boxes from scratch. When a visual reference file (`.pdf` or screenshots) is provided, match its grid, type hierarchy, header and footer placement, and color tokens while still applying all chart, contrast, and de-cluttering rules below.
 
@@ -121,7 +123,7 @@ Build layouts on an 8pt spacing scale with consistent margins on every slide or 
 
 ### Color and contrast
 
-Apply 60-30-10 restraint: a neutral canvas (white or light off-white), dark neutral text, and one accent color reserved strictly for the data point, bar, or takeaway that proves the headline. If the accent appears everywhere, it highlights nothing. Meet WCAG 2.1 AA contrast minimums: at least 4.5:1 for normal text and 3:1 for large text and chart or UI elements. When a chart needs multiple categorical series, use a colorblind-safe palette such as Okabe-Ito (listed in the reference file) and pair color with direct labels or up and down markers so meaning never relies on red versus green alone.
+Apply 60-30-10 restraint: a neutral canvas (white or light off-white), dark neutral text, and one accent color reserved strictly for the data point, bar, or takeaway that proves the headline. If the accent appears everywhere, it highlights nothing. Meet WCAG 2.1 AA contrast minimums: at least 4.5:1 for normal text and 3:1 for large text and chart or UI elements. When a chart needs multiple categorical series, use the contrast-safe colorblind-aware palette in the reference file and pair color with direct labels or up and down markers so meaning never relies on red versus green alone.
 
 ### Deck rhythm
 
@@ -129,7 +131,7 @@ Across a deck, never place three identical layouts or three text-only slides in 
 
 ## Step 4: Enforce chart integrity and scannable tables
 
-See [references/charts-and-layouts.md](./references/charts-and-layouts.md) for the full chart-selection table, scale integrity rules, Okabe-Ito hex codes, layout blueprints, and CSS print specifications.
+See [references/charts-and-layouts.md](./references/charts-and-layouts.md) for the full chart-selection table, scale integrity rules, contrast-safe palette hex codes, layout blueprints, and CSS print specifications.
 
 ### Chart selection and honest scales
 
@@ -141,7 +143,7 @@ Bar and area charts encode magnitude by length and area, so their value axis mus
 
 Set context series in neutral grey and highlight only the proving bar, line, or point in the accent color. Label values directly on bars, lines, and points instead of forcing the reader's eyes back and forth to a separate legend. Remove 3D effects, chart borders, drop shadows, and heavy gridlines.
 
-Every chart and table needs explicit units, a timeframe, and a bottom-left source line (`Source: [name], [date or period].`). Never invent, smooth, or estimate missing values; mark gaps as missing.
+Every chart and table needs explicit units, a timeframe, and a bottom-left source line (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`). Never invent, smooth, or estimate missing values; mark gaps as missing. If the incoming draft uses Markdown footnotes (`[^1]`), convert them for the output format: keep `[^1]` in Markdown and HTML; in `.pptx`, `.docx`, and PDF, render real superscripts or endnotes, never literal `[^1]` syntax. Keep `self-reported` labels, `Benchmark: not provided`, and the four unverified states when they are present.
 
 Format tables for fast scanning: left-align text, right-align numbers, use tabular numerals with consistent decimal precision down each column, bold only headers and totals, and separate rows with light horizontal rules instead of full grid boxes.
 
@@ -184,13 +186,13 @@ Run all eight gates on the rendered page images (skip gate 8 if no brand file or
 3. Typography and alignment. Are fonts, sizes, locked headline positions, 45 to 90 character report line lengths, 120% to 145% line spacing, tabular numerals, and consistent chart label styling enforced on a consistent 8pt grid? Are the intended fonts installed in the render environment?
 4. Color and accessibility. Is the accent color reserved for emphasis, does all text meet 4.5:1 (or 3:1 for large text and graphics), and is meaning readable without relying on red/green alone?
 5. Chart integrity. Do all bar and area charts start at zero, are dual y-axes and spaghetti charts avoided, and are direct labels, greyed context series, and clean de-cluttering applied?
-6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables right-align tabular numbers, and does every exhibit carry units, timeframe, and a source line with zero invented data?
+6. KPIs, tables, and provenance. Does every KPI show value, unit, label, timeframe, and benchmark, do tables right-align tabular numbers, and does every exhibit carry units, timeframe, and a source line (`Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].`) with zero invented data?
 7. Deck rhythm. Are there zero runs of three identical layouts or three text-only slides in a row?
 8. Brand and template consistency (if supplied). When a `brand-guidelines.md` file or base template was provided, are its masters, styles, fonts, colors, logos, and chart palette applied cleanly without breaking contrast, 60-30-10 restraint, or clipping guardrails?
 
 ### QA record
 
-Leave a short gate-by-gate record with the deliverable so the run shows what was checked and fixed:
+Leave a short gate-by-gate record in the chat reply or a separate sidecar note so the run shows what was checked and fixed. Never put the QA record inside the client-facing deliverable file:
 
 ```
 QA record

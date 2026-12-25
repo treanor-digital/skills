@@ -136,7 +136,7 @@ Example: Claim: "The mid-tier plan is at or below $49 per month." Disproof: "The
 
 ## 6. Evidence Brief template
 
-Use this skeleton in research mode. Keep the body short. Put raw citations in the References block.
+Use this skeleton in research mode. Keep the body short. Put raw citations in the References block. The Evidence Brief is an internal handoff artifact for `answer-first`, `human-prose`, and `clean-visuals`, not the client deliverable, unless the user asks for it.
 
 ```
 # Evidence Brief: [question]
@@ -214,9 +214,10 @@ Findings table rules:
 
 Body footnotes:
 
-- Use markdown footnotes (`[^1]`) when the output format supports them.
-- If the format cannot render footnotes, use numbered superscripts in the body and the same numbers in the References block.
-- Number footnotes in order of first appearance.
+- In Markdown and HTML, use markdown footnotes (`[^1]`).
+- In PowerPoint `.pptx`, Word `.docx`, and PDF, render footnotes as real superscript numbers or endnotes, never as literal `[^1]` syntax.
+- For spreadsheets, map each Evidence Brief reference to the Sources tab: dataset or title, origin count, source tier, date pulled, locator, URL, and known gaps.
+- Number footnotes in order of first appearance. Keep each marker attached to its claim if a later skill reorders sections.
 - One footnote can support one claim. Do not hang a paragraph of mixed claims on a single vague citation.
 
 References block:

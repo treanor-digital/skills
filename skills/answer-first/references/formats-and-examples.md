@@ -10,7 +10,7 @@ Use this skeleton for leadership reports, competitive assessments, business case
    - 2 to 3 sentences covering Situation, Complication, and Question.
    - An explicit recommendation or bottom-line paragraph stating the governing thought (and, for client work, the priority fix and expected business outcome).
    - 2 to 4 numbered action pillars, ordered by priority, return, or sequence.
-   - Benefits, when the recommendation has measurable impact. State the expected impact in numbers (revenue, cost, time, share, score) and tie it to a goal the reader already owns.
+   - Benefits, when the recommendation has measurable impact. State the expected impact in numbers (revenue, cost, time, share, score) only when those figures are in the source or Evidence Brief, and tie them to a goal the reader already owns. If a figure is missing, state the expected direction and mark the figure as not provided.
    - Decision needed. End with what the reader must decide or approve, who decides, and by when. This mirrors the ask and deadline in emails. For multi-stakeholder decisions, add one line naming who decides, who gives input, and who executes once approved.
    - What would change this recommendation. Name the key assumption or threshold that would flip the call, in one line, when the recommendation rests on one.
 
@@ -34,7 +34,7 @@ Use this skeleton for leadership reports, competitive assessments, business case
 5. Questions a skeptic will ask (proposals, audits, and strategy briefs):
    - Answer the 2 or 3 hardest objections in a short FAQ or pre-mortem after the recommendation or action plan. Typical questions are what it costs, what could go wrong, why not wait, and why the rejected options lost.
 6. Sources, limitations, and open gaps:
-   - Named primary and secondary sources, the full list of limitations and assumptions, and explicit disclosure of unverified gaps.
+   - Named primary and secondary sources, the full list of limitations and assumptions, and explicit disclosure of unverified gaps. Keep the exact unverified state from `grounded-research` when one is present (`not found after searching`, `access-limited`, `conflicting sources`, `not checked`). Keep footnote markers attached to their claims.
 
 ### Before and after, SaaS renewal report opening
 
@@ -132,7 +132,7 @@ The draft does not mention competitors or a roadmap, so the rewrite does not add
 3. Action-title storyline test. Copy every slide headline into a blank list and read them top to bottom. They must form a complete, logical executive summary.
 4. Exhibit supports the title. Highlight the exact bar, row, metric, or trend line in the chart or table that proves the headline, and make it the most visually dominant element. Remove gridlines, legends, and labels that do not help prove the point. Do not make the reader hunt for the takeaway.
 5. Executive summary slide. One slide, two at most, placed right after the title slide and before any agenda or contents slide. No charts (small icons at most). Follow the same Situation, Complication, recommendation, benefits, and decision order as a report summary. Write each point as a bolded full-sentence takeaway followed by its supporting numbers as short sub-bullets. Reading only the bolded sentences, top to bottom, should tell the whole story.
-6. Every number is traceable. Give each figure on a slide its source, in the speaker notes or a small footnote (document, dataset, date pulled), so the presenter can answer "where's that from?" on the spot. State key limitations on the slide where the number appears, as in reports.
+6. Every number is traceable. Give each figure on a slide its source, in the speaker notes or a small footnote (document, dataset, date pulled), so the presenter can answer "where's that from?" on the spot. In PowerPoint `.pptx` and Word `.docx`, render footnotes as real superscripts or endnotes, never as literal `[^1]` syntax. Use the shared source-line format `Source: [Publisher], [Title], [period]. Checked [YYYY-MM-DD].` State key limitations on the slide where the number appears, as in reports.
 
 ### Example action-title storyline (5-slide retail sequence)
 
@@ -174,7 +174,7 @@ A spreadsheet is a communication too. A reader who opens it should get the answe
 3. One table per tab. Start at cell A1, freeze the header row, and avoid merged cells and blank rows or columns inside the table, so it sorts, filters, and imports cleanly.
 4. Headers carry units. For example "Revenue (USD)" or "Sessions (monthly)". Write dates as YYYY-MM-DD.
 5. Inputs stay separate from calculations. Put assumptions and inputs on their own tab, or mark input cells with one fill color and explain it in a short legend on Summary. Formulas reference inputs and never hard-code numbers.
-6. Sources tab. Record where each dataset came from, the date it was pulled, any filters applied, and known gaps.
+6. Sources tab. Map each Evidence Brief reference to a row: dataset or title, origin count, source tier, date pulled, locator, URL, and known gaps, including any of the four unverified states. Record filters applied.
 7. Charts prove a takeaway. Add one only when it supports a Summary point, and title it with the takeaway, not a label.
 8. Consistent number formats. Use thousands separators, the same decimal places within a column (two at most unless precision matters), and conditional formatting only to flag what needs attention.
 9. Plain names. Short, plain tab names, and a file name that follows the business's file naming convention.

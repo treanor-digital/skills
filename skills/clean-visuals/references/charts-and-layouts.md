@@ -65,20 +65,23 @@ WCAG 2.1 AA contrast minimums:
 - Graphical objects and UI components (chart bars, lines, scatter points, active borders): at least `3.0:1` against adjacent background colors.
 - Watch out for muted grey text on light grey or tinted KPI cards, which is one of the most common contrast failures in AI-generated reports.
 
-Okabe-Ito colorblind-safe categorical palette (8 colors, distinguishable across protanopia, deuteranopia, and tritanopia):
+Default categorical palette. These hex values are darkened Okabe-Ito variants where the original failed 3:1 on white or on the `#F8FAFC` tint. Contrast ratios below use the WCAG formula. Every default chart color meets at least `3:1` for graphics and `4.5:1` for text on both backgrounds.
 
-| Color name | Hex code | Recommended role |
-| --- | --- | --- |
-| Blue | `#0072B2` | Primary accent or first series |
-| Vermilion | `#D55E00` | High-emphasis contrast or negative alert (pair with label/arrow) |
-| Bluish green | `#009E73` | Positive comparison or third series (safe alternative to pure green) |
-| Orange | `#E69F00` | Warm secondary highlight |
-| Sky blue | `#56B4E9` | Supporting series or light highlight (avoid for small text on white) |
-| Reddish purple | `#CC79A7` | Additional categorical series |
-| Yellow | `#F0E442` | Use sparingly with dark border; never for text on white |
-| Black | `#000000` | Dark neutral baseline or reference line |
+| Color name | Hex code | Contrast on white | Contrast on `#F8FAFC` | Recommended role |
+| --- | --- | --- | --- | --- |
+| Blue | `#0072B2` | `5.19:1` | `4.96:1` | Primary accent or first series |
+| Vermilion | `#B55000` | `5.11:1` | `4.88:1` | High-emphasis contrast or negative alert (pair with label/arrow) |
+| Bluish green | `#007E5C` | `5.07:1` | `4.85:1` | Positive comparison or third series (safe alternative to pure green) |
+| Orange | `#966700` | `4.96:1` | `4.74:1` | Warm secondary highlight |
+| Sky blue | `#387597` | `5.05:1` | `4.83:1` | Supporting series |
+| Reddish purple | `#995B7D` | `5.06:1` | `4.84:1` | Additional categorical series |
+| Yellow | `#787221` | `4.97:1` | `4.75:1` | Additional categorical series; never use original Okabe-Ito yellow for text |
+| Black | `#000000` | `21.00:1` | `20.07:1` | Dark neutral baseline or reference line |
+| Context grey | `#64748B` | `4.76:1` | `4.55:1` | Context or baseline series |
 
-Recommended subsets: for 2 series use Blue (`#0072B2`) and Vermilion (`#D55E00`), or neutral grey (`#94A3B8`) plus one accent. For 3 series add Bluish green (`#009E73`). Keep categorical charts to 5 or fewer distinct colors; group remaining minor categories into "Other" in neutral grey.
+Original Okabe-Ito hex values that fail the default rule, for reference only: Vermilion `#D55E00` (`3.87:1` white, `3.70:1` tint; graphics only, not small text), Bluish green `#009E73` (`3.42:1` / `3.27:1`; graphics only), Orange `#E69F00` (`2.25:1` / `2.15:1`; fill-only with a darker outline or direct label), Sky blue `#56B4E9` (`2.31:1` / `2.21:1`; fill-only), Reddish purple `#CC79A7` (`3.06:1` / `2.93:1`; fails on tint), Yellow `#F0E442` (`1.32:1` / `1.26:1`; fill-only with a dark border). Do not use those original failing hex values as default lines, small marks, or text.
+
+Recommended subsets: for 2 series use Blue (`#0072B2`) and Vermilion (`#B55000`), or context grey (`#64748B`) plus one accent. For 3 series add Bluish green (`#007E5C`). Keep categorical charts to 5 or fewer distinct colors; group remaining minor categories into "Other" in context grey (`#64748B`).
 
 ## 5. Layouts by item count and Gestalt grouping
 
@@ -147,10 +150,11 @@ Watch two common print traps:
 - Do not put one-time summary totals in `<tfoot>`, because print engines repeat `tfoot` at the bottom of every page of a multi-page table. Place final totals in the last `<tbody>` row with a bold top rule.
 - `break-inside: avoid` cannot save a single container taller than one printed page. Keep individual charts and cards well under one page height so they move cleanly instead of splitting mid-graphic.
 
-Export HTML to PDF with a headless browser, then inspect the PDF page images. The on-screen browser view is not the delivery check. Example:
+Export HTML to PDF with a headless browser, then inspect the PDF page images. The on-screen browser view is not the delivery check. Create the output folder first. Prefix the Chrome CLI with `timeout 60` so a hang fails fast. If the CLI hangs, use the Playwright fallback in [qa-and-file-handoff.md](./qa-and-file-handoff.md). Example:
 
 ```bash
-google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile --no-pdf-header-footer --print-to-pdf=report.pdf report.html
+mkdir -p ./qa-render
+timeout 60 google-chrome --headless --disable-gpu --user-data-dir=/tmp/chrome-pdf-profile --no-pdf-header-footer --print-to-pdf=report.pdf report.html
 pdftoppm -jpeg -r 150 report.pdf ./qa-render/page
 ```
 
