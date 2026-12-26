@@ -47,13 +47,13 @@ Specify fonts that are installed on the machine that will render or open the fil
 
 ## Chart palette
 
-List 2 to 5 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` uses its default categorical palette. Every series color must meet at least `3:1` against white and `#F8FAFC`. Pick colors that differ in lightness as well as hue, so they stay apart in grayscale and for colorblind readers. Keep chart text in the dark neutral or muted text color, not the series color.
+List 2 to 5 series colors in order of priority, plus a muted grey for context series. If left blank, `clean-visuals` uses its default categorical palette. Every series color must meet at least `3:1` against white and `#F8FAFC`. Pick colors that differ in lightness as well as hue, so they stay apart in grayscale and for colorblind readers. Any series color or context grey used for text or data labels must meet `4.5:1` contrast. Use the body text color or `#64748B` (`4.76:1`) for text and labels. Keep sub-4.5:1 colors such as `#8490A0`, `#D55E00`, and `#B452C3` strictly for non-text graphics, bars, and lines.
 
-- Context or baseline series (grey): `#8490A0` (contrast `3.24:1` on white, graphics only)
+- Context or baseline series (grey): `#8490A0` (contrast `3.24:1` on white, non-text graphics, bars, and lines only)
 - Series 1 (primary proving series): `[#005A8D]` (`7.38:1` on white)
-- Series 2: `[#D55E00]` (`3.87:1` on white, graphics and large text only)
+- Series 2: `[#D55E00]` (`3.87:1` on white, non-text graphics, bars, and lines only)
 - Series 3: `[#173931]` (`12.60:1` on white)
-- Series 4 (optional): `[#B452C3]` (`4.25:1` on white, graphics and large text only)
+- Series 4 (optional): `[#B452C3]` (`4.25:1` on white, non-text graphics, bars, and lines only)
 - Series 5 (optional): `[#5B4605]` (`9.04:1` on white)
 
 ## Logo and mark rules

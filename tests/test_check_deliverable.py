@@ -81,7 +81,7 @@ class TextChecks(Base):
         self.assertNotIn("d.png", out)
 
     def test_draft_comparison(self):
-        draft = self.write("d.md", 'Cost was $1,200 in 2025.[^7] She said "we may close the shop — soon."')
+        draft = self.write("d.md", 'Cost was $1,200 in 2025.[^7] She said "we may close the shop, soon."')
         code, out = self.run_check("a.md", 'Cost was $1200. Up 9%. She said "we will close the shop soon."',
                                    "--draft", draft)
         self.assertEqual(code, 0)

@@ -38,13 +38,13 @@ Use the brand palette when there is one. Otherwise:
 | Order | Color | Contrast on white | Lightness | Use |
 | --- | --- | --- | --- | --- |
 | 1 | Blue `#005A8D` | 7.38:1 | 36 | Main accent |
-| 2 | Vermilion `#D55E00` | 3.87:1 | 54 | Second accent; graphics and large text only |
+| 2 | Vermilion `#D55E00` | 3.87:1 | 54 | Second accent; non-text graphics, bars, and lines only |
 | 3 | Dark green `#173931` | 12.60:1 | 21 | Third series |
-| 4 | Purple `#B452C3` | 4.25:1 | 52 | Fourth series; graphics and large text only |
+| 4 | Purple `#B452C3` | 4.25:1 | 52 | Fourth series; non-text graphics, bars, and lines only |
 | 5 | Dark gold `#5B4605` | 9.04:1 | 31 | Fifth series |
-| Context | Grey `#8490A0` | 3.24:1 | 59 | Muted series; graphics only |
+| Context | Grey `#8490A0` | 3.24:1 | 59 | Muted series; non-text graphics, bars, and lines only |
 
-Text is `#0F172A`, or `#475569` for source lines. Labels go in the text color, not the series color.
+Text is `#0F172A`, or `#475569` for source lines. Any series color or context grey used for text or data labels must meet `4.5:1` contrast. Use the body text color or `#64748B` (`4.76:1`) for text and labels. Keep sub-4.5:1 colors such as `#8490A0`, `#D55E00`, and `#B452C3` strictly for non-text graphics, bars, and lines.
 
 All five colors stay apart in simulated color blindness. In grayscale only the first three do, so add line styles, markers, or patterns if a chart with more series may be printed without color. Put a 1 to 2 px white line between touching segments. If you swap a color, keep the lightness values apart.
 
